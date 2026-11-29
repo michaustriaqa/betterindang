@@ -86,7 +86,7 @@ const NotFound = () => {
 
           <form
             onSubmit={onSearch}
-            className="mx-auto mt-8 flex max-w-md items-center gap-2 rounded-full border border-line bg-white pl-5 pr-1.5 py-1.5"
+            className="mx-auto mt-8 flex max-w-md items-center gap-2 rounded-full border border-line bg-white pl-5 pr-1.5 py-1.5 focus-within:ring-2 focus-within:ring-primary-700"
           >
             <label htmlFor="nf-q" className="sr-only">
               {isFil ? 'Maghanap ng serbisyo' : 'Search services'}

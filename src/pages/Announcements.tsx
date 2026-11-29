@@ -117,7 +117,7 @@ export default function Announcements() {
 
             <form
               onSubmit={e => e.preventDefault()}
-              className="flex items-center gap-2 rounded-full border border-line bg-white pl-5 pr-1.5 py-1.5"
+              className="flex items-center gap-2 rounded-full border border-line bg-white pl-5 pr-1.5 py-1.5 focus-within:ring-2 focus-within:ring-primary-700"
             >
               <Search className="h-4 w-4 text-gray-400 shrink-0" aria-hidden />
               <label htmlFor="announce-q" className="sr-only">

@@ -11,6 +11,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 The displayed version in the footer (`src/components/layout/Footer.tsx`) must be kept in sync with the latest entry here.
 
+## [0.16.0] - 2026-11-29
+
+### Added
+
+- About the Portal page (`/about`): what BetterIndang is, that it is not an official government website, where information comes from, free and open source (CC0, GitHub, Local Government Website Starter Kit credit), how to help, and a privacy note that discloses Google Analytics. English and Filipino.
+- Accessibility page (`/accessibility`): the WCAG 2.1 AA aim without claiming conformance, what is in place, known limitations (no formal audit, contrast not checked page by page, YAKAP guide not tested with screen readers, wide tables, partial Filipino translation) and how to report a problem. English and Filipino.
+- Shared `InfoPage` layout (header, contents list, reading card) used by both pages; both appear on the sitemap page and in `sitemap.xml`.
+- "Skip to main content" link and a `#main-content` target.
+
+### Changed
+
+- The page `lang` attribute now follows the selected language (`en` or `fil`) instead of staying `en`.
+- Visible keyboard focus outline everywhere, and a focus ring on the pill-shaped search fields (Home, Services, News, 404), which previously showed no focus at all.
+- Scroll-reveal and other transitions are switched off when the device is set to reduce motion.
+
+### Fixed
+
+- Footer links to About the Portal and Accessibility no longer lead to the 404 page.
+
 ## [0.15.3] - 2026-11-29
 
 ### Changed
@@ -19,10 +38,6 @@ The displayed version in the footer (`src/components/layout/Footer.tsx`) must be
 - 404 page restyled in the Civic Clear look and made bilingual: large gold 404, plain-language message, service search, Home and Back buttons, and six useful destinations. It replaces the "Details coming soon" wording.
 - Unknown one- and two-segment URLs (for example `/about`) now show the 404 page instead of a "No document specified" error banner.
 - `sitemap.xml` now includes `/announcements`, `/calendar`, `/contact` and `/tourism/history`, and leaves out government categories that have no content and render blank.
-
-### Known issue
-
-- The footer links to `/about` and `/accessibility`, which have no pages and now show the 404 page.
 
 ## [0.15.2] - 2026-11-28
 

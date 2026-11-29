@@ -34,6 +34,8 @@ urls.push(url('/transparency', '0.7', 'monthly'));
 urls.push(url('/announcements', '0.7', 'daily'));
 urls.push(url('/calendar', '0.7', 'daily'));
 urls.push(url('/contact', '0.6', 'monthly'));
+urls.push(url('/about', '0.4', 'monthly'));
+urls.push(url('/accessibility', '0.4', 'monthly'));
 urls.push(url('/tourism/history', '0.6', 'monthly'));
 urls.push(url('/sitemap', '0.5', 'monthly'));
 

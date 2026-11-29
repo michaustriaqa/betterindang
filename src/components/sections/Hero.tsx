@@ -227,7 +227,7 @@ export default function Hero() {
             <div className="relative max-w-2xl">
               <form
                 onSubmit={handleSearch}
-                className="flex items-center gap-2 rounded-full border border-line bg-white pl-6 pr-2 py-2 shadow-sm"
+                className="flex items-center gap-2 rounded-full border border-line bg-white pl-6 pr-2 py-2 shadow-sm focus-within:ring-2 focus-within:ring-primary-700"
               >
                 <Search
                   className="h-5 w-5 text-gray-400 shrink-0"

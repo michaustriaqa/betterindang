@@ -66,7 +66,7 @@ export default function ServicesHub() {
           </div>
           <form
             onSubmit={onSearch}
-            className="flex w-full max-w-md items-center gap-2 rounded-full border border-line bg-white pl-5 pr-1.5 py-1.5"
+            className="flex w-full max-w-md items-center gap-2 rounded-full border border-line bg-white pl-5 pr-1.5 py-1.5 focus-within:ring-2 focus-within:ring-primary-700"
           >
             <label htmlFor="services-q" className="sr-only">
               {isFil ? 'Maghanap ng serbisyo' : 'Search services'}

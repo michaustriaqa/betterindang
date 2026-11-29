@@ -10,6 +10,7 @@ import {
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import BottomTabBar from './components/layout/BottomTabBar';
+import { LangSync, SkipLink } from './components/layout/A11y';
 import ScrollToTop from './components/ui/ScrollToTop';
 
 const Home = lazy(() => import('./pages/Home'));
@@ -30,6 +31,8 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 const Announcements = lazy(() => import('./pages/Announcements'));
 const EventsCalendar = lazy(() => import('./pages/EventsCalendar'));
 const Contact = lazy(() => import('./pages/Contact'));
+const About = lazy(() => import('./pages/About'));
+const Accessibility = lazy(() => import('./pages/Accessibility'));
 
 function App() {
   return (
@@ -37,60 +40,73 @@ function App() {
       <Router>
         <NuqsAdapter>
           <div className="min-h-screen flex flex-col bg-ground pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
+            <LangSync />
+            <SkipLink />
             <Navbar />
             <ScrollToTop />
-            <Suspense fallback={<div className="flex-grow" />}>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route
-                  path="/services/health-services/access-free-check-ups-labs-and-medicines-through-philhealth-yakap"
-                  element={<YakapInteractive />}
-                />
-                <Route path="/services/:category" element={<Services />} />
-                <Route path="/services" element={<Services />} />
-                <Route
-                  path="/services/:category/:documentSlug"
-                  element={<Document categoryType="service" />}
-                />
-                <Route
-                  path="/government/departments/officials"
-                  element={<SangguniangBayan />}
-                />
-                <Route
-                  path="/government/departments/executive"
-                  element={<ExecutiveDirectory />}
-                />
-                <Route
-                  path="/government/legislative"
-                  element={<Legislative />}
-                />
-                {/* Old links: this page never had content; see /transparency */}
-                <Route
-                  path="/government/transparency-documents"
-                  element={<Navigate to="/transparency" replace />}
-                />
-                <Route path="/government/:category" element={<Government />} />
-                <Route path="/government" element={<Government />} />
-                <Route
-                  path="/government/:category/:documentSlug"
-                  element={<Document categoryType="government" />}
-                />
-                <Route path="/statistics" element={<Statistics />} />
-                <Route path="/legislative" element={<Legislative />} />
-                <Route path="/transparency" element={<Transparency />} />
-                <Route path="/explore" element={<Explore />} />
-                <Route path="/tourism/history" element={<IndangHistory />} />
-                <Route path="/tourism/:category" element={<Tourism />} />
-                <Route path="/tourism" element={<Tourism />} />
-                <Route path="/sitemap" element={<Sitemap />} />
-                <Route path="/announcements" element={<Announcements />} />
-                <Route path="/calendar" element={<EventsCalendar />} />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="/:lang/:documentSlug" element={<Document />} />
-                <Route path="/:documentSlug" element={<Document />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </Suspense>
+            <div
+              id="main-content"
+              tabIndex={-1}
+              className="flex flex-grow flex-col outline-none"
+            >
+              <Suspense fallback={<div className="flex-grow" />}>
+                <Routes>
+                  <Route path="/" element={<Home />} />
+                  <Route
+                    path="/services/health-services/access-free-check-ups-labs-and-medicines-through-philhealth-yakap"
+                    element={<YakapInteractive />}
+                  />
+                  <Route path="/services/:category" element={<Services />} />
+                  <Route path="/services" element={<Services />} />
+                  <Route
+                    path="/services/:category/:documentSlug"
+                    element={<Document categoryType="service" />}
+                  />
+                  <Route
+                    path="/government/departments/officials"
+                    element={<SangguniangBayan />}
+                  />
+                  <Route
+                    path="/government/departments/executive"
+                    element={<ExecutiveDirectory />}
+                  />
+                  <Route
+                    path="/government/legislative"
+                    element={<Legislative />}
+                  />
+                  {/* Old links: this page never had content; see /transparency */}
+                  <Route
+                    path="/government/transparency-documents"
+                    element={<Navigate to="/transparency" replace />}
+                  />
+                  <Route
+                    path="/government/:category"
+                    element={<Government />}
+                  />
+                  <Route path="/government" element={<Government />} />
+                  <Route
+                    path="/government/:category/:documentSlug"
+                    element={<Document categoryType="government" />}
+                  />
+                  <Route path="/statistics" element={<Statistics />} />
+                  <Route path="/legislative" element={<Legislative />} />
+                  <Route path="/transparency" element={<Transparency />} />
+                  <Route path="/explore" element={<Explore />} />
+                  <Route path="/tourism/history" element={<IndangHistory />} />
+                  <Route path="/tourism/:category" element={<Tourism />} />
+                  <Route path="/tourism" element={<Tourism />} />
+                  <Route path="/sitemap" element={<Sitemap />} />
+                  <Route path="/announcements" element={<Announcements />} />
+                  <Route path="/calendar" element={<EventsCalendar />} />
+                  <Route path="/contact" element={<Contact />} />
+                  <Route path="/about" element={<About />} />
+                  <Route path="/accessibility" element={<Accessibility />} />
+                  <Route path="/:lang/:documentSlug" element={<Document />} />
+                  <Route path="/:documentSlug" element={<Document />} />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </Suspense>
+            </div>
             <Footer />
             <BottomTabBar />
           </div>

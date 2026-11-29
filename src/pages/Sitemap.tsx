@@ -1,5 +1,6 @@
 import {
   ExternalLink,
+  Info,
   Home,
   Phone,
   Landmark,
@@ -144,6 +145,17 @@ export default function Sitemap() {
       label: isFil ? 'Makipag-ugnayan' : 'Contact',
       href: '/contact',
       links: [],
+    },
+    {
+      icon: Info,
+      label: isFil ? 'Tungkol sa portal' : 'About this portal',
+      href: '/about',
+      links: [
+        {
+          label: isFil ? 'Accessibility' : 'Accessibility',
+          href: '/accessibility',
+        },
+      ],
     },
   ];
 
