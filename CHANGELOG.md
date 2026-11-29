@@ -11,6 +11,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 The displayed version in the footer (`src/components/layout/Footer.tsx`) must be kept in sync with the latest entry here.
 
+## [0.19.2] - 2026-11-29
+
+### Added
+
+- `docs/SESSION-CONTEXT.md`: current state, decisions and next steps for the redesign.
+
+### Changed
+
+- `docs/handoff-services/` is ignored by git and Prettier.
+
 ## [0.19.1] - 2026-11-29
 
 ### Fixed
