@@ -26,6 +26,7 @@ import {
   type CategoryIndex,
 } from '../data/yamlLoader';
 import SEO from '../components/SEO';
+import NotFound from './NotFound';
 
 interface DocumentProps {
   theme?: string;
@@ -170,6 +171,11 @@ export default function Document({
 
     loadContent();
   }, [documentSlug, category, categoryType, currentLanguage]);
+
+  // Not a service/government document route (e.g. /about): show the 404 page.
+  if (!categoryType || !category || !documentSlug) {
+    return <NotFound />;
+  }
 
   if (loading) {
     return (

@@ -11,6 +11,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 The displayed version in the footer (`src/components/layout/Footer.tsx`) must be kept in sync with the latest entry here.
 
+## [0.15.3] - 2026-11-29
+
+### Changed
+
+- Sitemap page rebuilt around the current menu (Services with YAKAP, Government, Explore Indang, News & events, Contact) and bilingual through the translation files. It no longer lists pages that do not exist (`/about`, `/accessibility`, the old transparency documents page, a `/#contact` anchor) or the obsolete service category names.
+- 404 page restyled in the Civic Clear look and made bilingual: large gold 404, plain-language message, service search, Home and Back buttons, and six useful destinations. It replaces the "Details coming soon" wording.
+- Unknown one- and two-segment URLs (for example `/about`) now show the 404 page instead of a "No document specified" error banner.
+- `sitemap.xml` now includes `/announcements`, `/calendar`, `/contact` and `/tourism/history`, and leaves out government categories that have no content and render blank.
+
+### Known issue
+
+- The footer links to `/about` and `/accessibility`, which have no pages and now show the 404 page.
+
 ## [0.15.2] - 2026-11-28
 
 ### Changed

@@ -1,112 +1,109 @@
-import { Link } from 'react-router-dom';
 import {
+  ExternalLink,
   Home,
-  Briefcase,
-  Building2,
-  BarChart3,
-  Shield,
-  MapPin,
   Phone,
-  Map,
-  ChevronRight,
+  Landmark,
+  MapPin,
+  Newspaper,
+  Rows3,
 } from 'lucide-react';
-import SEO from '../components/SEO';
+import { Link } from 'react-router-dom';
+import Breadcrumbs from '../components/ui/Breadcrumbs';
 import Reveal from '../components/ui/Reveal';
-import { serviceCategories as servicesData } from '../data/yamlLoader';
+import SEO from '../components/SEO';
 import { useTranslation } from '../hooks/useTranslation';
+import { serviceCategories } from '../data/yamlLoader';
+import { groupedCategorySlugs } from '../data/serviceGroups';
+
+type Pair = [en: string, fil: string];
 
 interface Category {
   category: string;
   slug: string;
 }
 
+interface Link_ {
+  label: string;
+  href: string;
+}
+
+interface Section {
+  icon: React.ComponentType<{ className?: string }>;
+  label: string;
+  href: string;
+  links: Link_[];
+}
+
+const pick = (p: Pair, isFil: boolean) => p[isFil ? 1 : 0];
+
+const TOURISM: { id: string; label: Pair }[] = [
+  { id: 'heritage', label: ['Heritage & History', 'Pamana at Kasaysayan'] },
+  { id: 'resorts', label: ['Resorts & Pools', 'Mga Resort at Pool'] },
+  { id: 'farms', label: ['Farms & Agri-Tour', 'Mga Sakahan at Agri-Tour'] },
+  { id: 'events', label: ['Events & Glamping', 'Mga Kaganapan at Glamping'] },
+  { id: 'restaurants', label: ['Cafés & Dining', 'Mga Café at Kainan'] },
+  { id: 'adventure', label: ['Adventure & Eco', 'Pakikipagsapalaran at Eco'] },
+];
+
+/** Every real page on the portal, grouped the way the main menu is. */
 export default function Sitemap() {
-  const { currentLanguage } = useTranslation();
+  const { t, currentLanguage } = useTranslation();
   const isFil = currentLanguage === 'fil';
 
-  const translateServiceCategory = (name: string) => {
-    if (!isFil) return name;
-    const mapping: Record<string, string> = {
-      'Social & Health': 'Panlipunan at Kalusugan',
-      'Certificates & Clearances': 'Mga Sertipiko at Clearance',
-      'Business & Taxes': 'Negosyo at Buwis',
-      'Youth & Sports': 'Kabataan at Palakasan',
-      Agriculture: 'Pagsasaka at Agrikultura',
-    };
-    return mapping[name] || name;
-  };
+  const services = groupedCategorySlugs
+    .map(slug =>
+      (serviceCategories.categories as Category[]).find(c => c.slug === slug)
+    )
+    .filter((c): c is Category => Boolean(c))
+    .map(c => ({
+      label: t(`services.categories.${c.slug}.name`, c.category),
+      href: `/services/${c.slug}`,
+    }));
 
-  const SECTIONS = [
+  const sections: Section[] = [
     {
       icon: Home,
       label: isFil ? 'Tahanan' : 'Home',
       href: '/',
-      children: [],
+      links: [],
     },
     {
-      icon: Briefcase,
+      icon: Rows3,
       label: isFil ? 'Mga Serbisyo' : 'Services',
       href: '/services',
-      children: (servicesData.categories as Category[]).map(c => ({
-        label: translateServiceCategory(c.category),
-        href: `/services/${c.slug}`,
-      })),
+      links: [
+        {
+          label: isFil ? 'PhilHealth YAKAP' : 'PhilHealth YAKAP',
+          href: '/services/health-services/access-free-check-ups-labs-and-medicines-through-philhealth-yakap',
+        },
+        ...services,
+      ],
     },
     {
-      icon: Building2,
+      icon: Landmark,
       label: isFil ? 'Pamahalaan' : 'Government',
       href: '/government',
-      children: [
+      links: [
         {
-          label: isFil ? 'Mga Kagawaran at Opisyal' : 'Departments & Officials',
-          href: '/government/departments',
+          label: isFil ? 'Mga lokal na opisyal' : 'Local officials',
+          href: '/government/departments/officials',
+        },
+        {
+          label: isFil ? 'Direktoryo ng mga tanggapan' : 'Office directory',
+          href: '/government/departments/executive',
         },
         {
           label: isFil
-            ? 'Pambatas (Sangguniang Bayan)'
-            : 'Legislative (Municipal Council)',
+            ? 'Sangguniang Bayan (Pambatas)'
+            : 'Municipal Council (Legislative)',
           href: '/government/legislative',
         },
         {
-          label: isFil
-            ? 'Direktoryo ng Lokal na Opisyal'
-            : 'Local Officials Directory',
-          href: '/government/departments/officials',
-        },
-      ],
-    },
-    {
-      icon: Shield,
-      label: isFil ? 'Katapatan at Transparency' : 'Transparency',
-      href: '/transparency',
-      children: [
-        {
-          label: isFil ? 'Katapatan sa Pagbubunyag' : 'Full Disclosure Policy',
+          label: isFil ? 'Badyet at transparency' : 'Budget & transparency',
           href: '/transparency',
         },
         {
-          label: isFil
-            ? 'Mga Dokumento ng Transparency'
-            : 'Transparency Documents',
-          href: '/transparency',
-        },
-        {
-          label: isFil ? 'Mga Ulat at Estadistika' : 'Reports & Statistics',
-          href: '/government/reports-and-statistics',
-        },
-      ],
-    },
-    {
-      icon: BarChart3,
-      label: isFil ? 'Estadistika' : 'Statistics',
-      href: '/statistics',
-      children: [
-        {
-          label: isFil ? 'Katangian ng Munisipyo' : 'Municipal Profile',
-          href: '/statistics',
-        },
-        {
-          label: isFil ? 'Datos ng Barangay' : 'Barangay Data',
+          label: isFil ? 'Datos at estadistika' : 'Data & statistics',
           href: '/statistics',
         },
       ],
@@ -115,153 +112,131 @@ export default function Sitemap() {
       icon: MapPin,
       label: isFil ? 'Tuklasin ang Indang' : 'Explore Indang',
       href: '/explore',
-      children: [
+      links: [
+        { label: isFil ? 'Lahat ng lugar' : 'All places', href: '/tourism' },
+        ...TOURISM.map(c => ({
+          label: pick(c.label, isFil),
+          href: `/tourism/${c.id}`,
+        })),
         {
-          label: isFil ? 'Mga Makasaysayang Lugar' : 'Heritage Sites',
-          href: '/tourism/heritage',
+          label: isFil ? 'Kasaysayan ng Indang' : 'History of Indang',
+          href: '/tourism/history',
         },
-        { label: isFil ? 'Mga Resort' : 'Resorts', href: '/tourism/resorts' },
+      ],
+    },
+    {
+      icon: Newspaper,
+      label: isFil ? 'Balita at kaganapan' : 'News & events',
+      href: '/announcements',
+      links: [
         {
-          label: isFil ? 'Mga Sakahan at Agri-Eco' : 'Farms & Agri-Eco',
-          href: '/tourism/farms',
+          label: isFil ? 'Balita at anunsyo' : 'News & announcements',
+          href: '/announcements',
         },
         {
-          label: isFil
-            ? 'Mga Kaganapan at Akomodasyon'
-            : 'Events & Accommodations',
-          href: '/tourism/events',
-        },
-        {
-          label: isFil ? 'Mga Restaurant at Café' : 'Restaurants & Cafés',
-          href: '/tourism/restaurants',
-        },
-        {
-          label: isFil
-            ? 'Pakikipagsapalaran (Adventure & Eco)'
-            : 'Adventure & Eco',
-          href: '/tourism/adventure',
+          label: isFil ? 'Kalendaryo ng mga kaganapan' : 'Events calendar',
+          href: '/calendar',
         },
       ],
     },
     {
       icon: Phone,
       label: isFil ? 'Makipag-ugnayan' : 'Contact',
-      href: '/#contact',
-      children: [],
+      href: '/contact',
+      links: [],
     },
+  ];
+
+  const external: Link_[] = [
     {
-      icon: Map,
-      label: isFil ? 'Mabilisang Aksyon' : 'Quick Links',
-      href: '#',
-      children: [
-        {
-          label: isFil ? 'Tungkol sa Portal' : 'About the Portal',
-          href: '/about',
-        },
-        {
-          label: isFil ? 'Kakayahang Ma-access' : 'Accessibility',
-          href: '/accessibility',
-        },
-        {
-          label: 'Freedom of Information',
-          href: 'https://www.foi.gov.ph',
-        },
-        {
-          label: 'Open Data PH',
-          href: 'https://data.gov.ph',
-        },
-      ],
+      label: 'LGU Indang on Facebook',
+      href: 'https://www.facebook.com/LGUIndangCavite',
     },
+    { label: 'Freedom of Information', href: 'https://www.foi.gov.ph' },
+    { label: 'Open Data Philippines', href: 'https://data.gov.ph' },
   ];
 
   return (
     <>
       <SEO
         title={isFil ? 'Mapa ng Site' : 'Sitemap'}
-        description="Full sitemap of the BetterIndang community portal — browse all pages and sections."
+        description="Every page on the BetterIndang community portal, grouped by section."
         keywords="sitemap, Indang, portal, navigation"
       />
-
-      {/* Header */}
-      <div className="bg-primary-900 text-white py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <p className="text-primary-300 text-xs font-bold uppercase tracking-widest mb-2">
-            BetterIndang
-          </p>
-          <h1 className="text-4xl font-black mb-2">
-            {isFil ? 'Mapa ng Site' : 'Sitemap'}
-          </h1>
-          <p className="text-primary-200 text-sm max-w-xl">
-            {isFil
-              ? 'Isang kumpletong listahan ng lahat ng mga pahina at seksyon na magagamit sa portal na ito.'
-              : 'A complete list of all pages and sections available on this portal.'}
-          </p>
+      <main className="flex-grow">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8">
+          <Breadcrumbs />
+          <div className="mt-6 max-w-2xl">
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-gray-900">
+              {isFil ? 'Mapa ng Site' : 'Sitemap'}
+            </h1>
+            <p className="mt-3 text-lg text-gray-600">
+              {isFil
+                ? 'Lahat ng pahina sa portal na ito, nakagrupo ayon sa menu.'
+                : 'Every page on this portal, grouped the way the menu is.'}
+            </p>
+          </div>
         </div>
-      </div>
 
-      {/* Sections */}
-      <main className="bg-gray-50 py-12 flex-grow">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
           <Reveal
             stagger
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            className="grid items-start gap-3.5 sm:grid-cols-2 lg:grid-cols-3"
           >
-            {SECTIONS.map(section => {
-              const Icon = section.icon;
-              return (
-                <div
-                  key={section.label}
-                  className="bg-white rounded-xl border border-gray-100 shadow-sm p-6"
-                >
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-9 h-9 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center shrink-0">
-                      <Icon className="h-4 w-4" />
-                    </div>
-                    {section.href.startsWith('http') || section.href === '#' ? (
-                      <span className="font-black text-gray-900 text-base">
-                        {section.label}
-                      </span>
-                    ) : (
-                      <Link
-                        to={section.href}
-                        className="font-black text-gray-900 text-base hover:text-primary-700 transition-colors"
-                      >
-                        {section.label}
-                      </Link>
-                    )}
-                  </div>
-
-                  {section.children.length > 0 && (
-                    <ul className="space-y-1.5 border-t border-gray-50 pt-3">
-                      {section.children.map(child => (
-                        <li key={child.label}>
-                          {child.href.startsWith('http') ? (
-                            <a
-                              href={child.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="flex items-center gap-1.5 text-sm text-gray-600 hover:text-primary-700 transition-colors cursor-pointer"
-                            >
-                              <ChevronRight className="h-3.5 w-3.5 shrink-0 text-gray-400" />
-                              {child.label}
-                            </a>
-                          ) : (
-                            <Link
-                              to={child.href}
-                              className="flex items-center gap-1.5 text-sm text-gray-600 hover:text-primary-700 transition-colors"
-                            >
-                              <ChevronRight className="h-3.5 w-3.5 shrink-0 text-gray-400" />
-                              {child.label}
-                            </Link>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              );
-            })}
+            {sections.map(({ icon: Icon, label, href, links }) => (
+              <section
+                key={href}
+                className="rounded-3xl border border-line bg-white p-6"
+              >
+                <h2 className="flex items-center gap-3 text-lg font-semibold text-gray-900">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-800">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <Link
+                    to={href}
+                    className="hover:text-primary-700 hover:underline underline-offset-4"
+                  >
+                    {label}
+                  </Link>
+                </h2>
+                {links.length > 0 && (
+                  <ul className="mt-4 space-y-1 border-t border-line pt-3">
+                    {links.map(l => (
+                      <li key={l.href}>
+                        <Link
+                          to={l.href}
+                          className="block rounded-xl px-2 py-1.5 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-800"
+                        >
+                          {l.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            ))}
           </Reveal>
+
+          <section className="rounded-3xl border border-line bg-white p-6">
+            <h2 className="text-lg font-semibold text-gray-900">
+              {isFil ? 'Mga panlabas na link' : 'Elsewhere'}
+            </h2>
+            <ul className="mt-4 flex flex-wrap gap-2.5">
+              {external.map(l => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-ground px-5 text-sm font-semibold text-gray-900 hover:bg-primary-50"
+                  >
+                    {l.label}
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
       </main>
     </>
