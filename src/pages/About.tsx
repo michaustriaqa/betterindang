@@ -105,19 +105,6 @@ export default function About() {
           </li>
           <li>
             {isFil
-              ? 'Magmungkahi ng kaganapan o anunsyo gamit ang button na “Magdagdag ng kaganapan” o “Magdagdag ng anunsiyo” sa '
-              : 'Suggest an event or announcement with the “Add an event” or “Add an announcement” button on the '}
-            <Link to="/calendar">
-              {isFil ? 'kalendaryo' : 'events calendar'}
-            </Link>
-            {isFil ? ' o ' : ' or '}
-            <Link to="/announcements">
-              {isFil ? 'pahina ng balita' : 'news page'}
-            </Link>
-            .
-          </li>
-          <li>
-            {isFil
               ? 'Magsulat o mag-edit ng mga gabay at isalin ang mga ito sa Filipino. Simple YAML at Markdown lang ang nilalaman.'
               : 'Write or edit guides and translate them into Filipino. Content is plain YAML and Markdown files.'}
           </li>

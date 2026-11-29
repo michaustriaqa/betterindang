@@ -1,0 +1,24 @@
+# Order of the filter chips and tiles. `id` matches establishments.json.
+categories:
+  - {
+      id: resorts,
+      label: 'Resorts & pools',
+      desc: 'Private pools and spring resorts',
+    }
+  - {
+      id: events,
+      label: 'Events & stays',
+      desc: 'Venues, glamping and rentals',
+    }
+  - {
+      id: farms,
+      label: 'Farms & agri-tours',
+      desc: 'Farmstays, orchards and eco park',
+    }
+  - {
+      id: heritage,
+      label: 'Heritage & culture',
+      desc: 'Shrine, churches, museum, weaving',
+    }
+  - { id: restaurants, label: 'Cafés & dining', desc: 'Farm café and catering' }
+  - { id: adventure, label: 'Adventure & eco', desc: 'Outdoor action park' }

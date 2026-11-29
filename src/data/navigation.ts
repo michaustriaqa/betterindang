@@ -61,11 +61,6 @@ export const mainNavigation: NavigationItem[] = [
         labelKey: 'navbar.dataStats',
         href: '/statistics',
       },
-      {
-        label: 'News & Announcements',
-        labelKey: 'navbar.news',
-        href: '/announcements',
-      },
     ],
   },
   {
@@ -82,12 +77,7 @@ export const mainNavigation: NavigationItem[] = [
       {
         label: 'Municipal Profile',
         labelKey: 'navbar.profile',
-        href: '/statistics',
-      },
-      {
-        label: 'Events Calendar',
-        labelKey: 'navbar.calendar',
-        href: '/calendar',
+        href: '/explore/profile',
       },
     ],
   },

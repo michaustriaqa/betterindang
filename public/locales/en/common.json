@@ -151,6 +151,39 @@
       }
     }
   },
+  "exploreHome": {
+    "title": "Explore Indang",
+    "text": "Spring resorts, farms and heritage sites in upland Cavite.",
+    "textShort": "Spring resorts, farms and heritage sites.",
+    "seeAll": "See all {{total}} places",
+    "church": {
+      "title": "St. Gregory the Great Parish Church",
+      "text": "Poblacion · dates to 1611",
+      "alt": "St. Gregory the Great Parish Church facade"
+    },
+    "shrine": {
+      "title": "Bonifacio Shrine",
+      "text": "Barangay Limbon",
+      "alt": "Bonifacio Shrine"
+    },
+    "university": {
+      "title": "Cavite State University",
+      "text": "Main campus",
+      "alt": "Cavite State University main campus"
+    },
+    "categories": {
+      "resorts": "Resorts & pools",
+      "events": "Events & stays",
+      "farms": "Farms & agri-tours",
+      "heritage": "Heritage & culture",
+      "restaurants": "Cafés & dining",
+      "adventure": "Adventure & eco"
+    },
+    "festival": "Irok Festival and Indang Day",
+    "festivalDate": "Every December 1.",
+    "history": "History",
+    "profile": "Municipal profile"
+  },
   "leadership": {
     "title": "Municipal Leadership",
     "cityMayor": "Municipal Mayor",
@@ -181,7 +214,7 @@
     "title": "Latest News & Updates"
   },
   "footer": {
-    "copyright": "© 2026 BetterIndang.org · CC0 1.0 Universal · v0.16.0",
+    "copyright": "© 2026 BetterIndang.org · CC0 1.0 Universal · v0.19.0",
     "about": "About the Portal",
     "sitemap": "Sitemap",
     "accessibility": "Accessibility",

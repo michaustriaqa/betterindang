@@ -1,85 +1,26 @@
-import { useRef, useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { ChevronRight, Landmark, Calendar, ArrowLeft } from 'lucide-react';
+import yaml from 'js-yaml';
+import { useLocation } from 'react-router-dom';
 import SEO from '../components/SEO';
-import { useTranslation } from '../hooks/useTranslation';
-import { useScrollReveal } from '../hooks/useScrollReveal';
+import ExploreLayout, {
+  Block,
+  PageTitle,
+  PhotoCard,
+  SectionHead,
+} from '../components/explore/ExploreLayout';
+import { culture } from '../data/explore';
+import timelineRaw from '../../content/explore/timeline.yaml?raw';
 
-const EVENT_KEYS = [
-  'precolonial',
-  'spanish',
-  'revolution',
-  'american',
-  'cvsu',
-  'republic',
-  'present',
-] as const;
-
-function TimelineEvent({
-  eventKey,
-  index,
-  isLast,
-}: {
-  eventKey: string;
-  index: number;
-  isLast: boolean;
-}) {
-  const { t } = useTranslation('common');
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          obs.disconnect();
-        }
-      },
-      { threshold: 0.15 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      className="relative flex gap-6"
-      style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? 'translateY(0)' : 'translateY(24px)',
-        transition: `opacity 0.5s ease ${index * 70}ms, transform 0.5s ease ${index * 70}ms`,
-      }}
-    >
-      <div className="flex flex-col items-center shrink-0 pt-1">
-        <div className="w-4 h-4 rounded-full bg-primary-700 border-2 border-white ring-2 ring-primary-200 z-10 shrink-0" />
-        {!isLast && (
-          <div className="w-0.5 flex-1 bg-gradient-to-b from-primary-300 to-primary-100 mt-1" />
-        )}
-      </div>
-      <div className="pb-8 flex-1">
-        <span className="inline-block text-xs font-black text-primary-700 bg-primary-50 px-3 py-0.5 rounded-full mb-2 border border-primary-100">
-          {t(`history.events.${eventKey}.year`)}
-        </span>
-        <h3 className="font-bold text-gray-900 text-base mb-1">
-          {t(`history.events.${eventKey}.title`)}
-        </h3>
-        <p className="text-gray-600 text-sm leading-relaxed">
-          {t(`history.events.${eventKey}.text`)}
-        </p>
-      </div>
-    </div>
-  );
+interface Timeline {
+  events: { when: string; title: string; text: string }[];
+  further_reading: string[];
 }
 
+const timeline = yaml.load(timelineRaw) as Timeline;
+const { festival, museum } = culture;
+
 export default function IndangHistory() {
-  const { t } = useTranslation('common');
   const location = useLocation();
   const pageUrl = `${import.meta.env.VITE_WEBSITE_URL || 'https://betterindang.org'}${location.pathname}`;
-  const timelineRef = useScrollReveal<HTMLDivElement>();
 
   const structuredData = {
     '@context': 'https://schema.org',
@@ -105,150 +46,155 @@ export default function IndangHistory() {
         url={pageUrl}
         structuredData={structuredData}
       />
-      <main className="flex-grow bg-white">
-        {/* Hero band */}
-        <div className="bg-primary-700 text-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16">
-            <nav className="flex items-center gap-1.5 text-xs text-blue-200 mb-6">
-              <Link to="/" className="hover:text-white transition-colors">
-                Home
-              </Link>
-              <ChevronRight className="h-3 w-3 opacity-50" />
-              <Link
-                to="/tourism"
-                className="hover:text-white transition-colors"
-              >
-                Tourism
-              </Link>
-              <ChevronRight className="h-3 w-3 opacity-50" />
-              <span className="text-white">History</span>
-            </nav>
-            <div className="flex items-start justify-between gap-6 flex-wrap">
-              <div>
-                <div className="flex items-center gap-2 mb-3">
-                  <Landmark className="h-5 w-5 text-blue-300" />
-                  <span className="text-xs font-bold text-blue-300 uppercase tracking-widest">
-                    Heritage & Culture
-                  </span>
-                </div>
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-black leading-tight mb-4">
-                  History of Indang
-                </h1>
-                <p className="text-blue-100 text-base sm:text-lg max-w-xl leading-relaxed">
-                  <strong className="text-white">"Walang Tinag"</strong> — the
-                  Immovable. From pre-colonial settlements to the front lines of
-                  the Philippine Revolution, Indang's story is one of resilience
-                  and identity.
-                </p>
-              </div>
-              <div className="shrink-0">
-                <div className="bg-white/10 border border-white/20 rounded-xl px-5 py-3 text-center">
-                  <div className="text-3xl font-black">1655</div>
-                  <div className="text-xs text-blue-200 mt-0.5">
-                    Year of Municipal Founding
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-          {/* Timeline + stat cards */}
+      <ExploreLayout active="History" crumb="History">
+        <Block top={32}>
           <div
-            ref={timelineRef}
-            className="reveal grid grid-cols-1 lg:grid-cols-3 gap-12"
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: 32,
+              alignItems: 'stretch',
+            }}
           >
-            <div className="lg:col-span-2">
-              <div className="flex items-center gap-2 mb-2">
-                <Calendar className="h-4 w-4 text-primary-600" />
-                <span className="text-xs font-bold text-primary-600 uppercase tracking-widest">
-                  Timeline
-                </span>
-              </div>
-              <h2 className="text-2xl font-black text-gray-900 mb-8">
-                {t('history.title')}
-              </h2>
-              <div className="pl-2">
-                {EVENT_KEYS.map((key, i) => (
-                  <TimelineEvent
-                    key={key}
-                    eventKey={key}
-                    index={i}
-                    isLast={i === EVENT_KEYS.length - 1}
-                  />
+            <div
+              style={{
+                flex: '1 1 440px',
+                minWidth: 0,
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+              }}
+            >
+              <PageTitle title="Walang Tinag, the immovable town">
+                How an upland parish became a revolutionary stronghold and then
+                a university town.
+              </PageTitle>
+            </div>
+            <PhotoCard
+              to={{ hash: '#timeline' }}
+              src="/tourism/bonifacio-shrine.webp"
+              alt="Bonifacio statue and flags at the Bonifacio Shrine"
+              title="Bonifacio Shrine"
+              text="Barangay Limbon"
+              height={360}
+              flex="1 1 520px"
+            />
+          </div>
+        </Block>
+        <Block id="timeline" top={72}>
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: 32,
+              alignItems: 'flex-start',
+            }}
+          >
+            <div style={{ flex: '999 1 560px', minWidth: 0 }}>
+              <SectionHead title="Timeline" />
+              <ol style={{ listStyle: 'none', margin: '20px 0 0', padding: 0 }}>
+                {timeline.events.map(e => (
+                  <li
+                    key={e.when}
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      gap: '6px 28px',
+                      padding: '24px 0',
+                      borderTop: '1px solid #DCE4F2',
+                    }}
+                  >
+                    <div
+                      style={{
+                        flex: '0 0 170px',
+                        fontSize: 28,
+                        fontWeight: 700,
+                        letterSpacing: '-0.03em',
+                        lineHeight: 1.2,
+                        color: '#003087',
+                      }}
+                    >
+                      {e.when}
+                    </div>
+                    <div style={{ flex: '1 1 300px', minWidth: 0 }}>
+                      <h3 style={{ margin: 0, fontSize: 20 }}>{e.title}</h3>
+                      <p style={{ margin: '6px 0 0', color: '#3D4A68' }}>
+                        {e.text}
+                      </p>
+                    </div>
+                  </li>
                 ))}
-              </div>
+              </ol>
             </div>
-
-            {/* Stat cards */}
-            <div className="flex flex-col gap-4 lg:pt-16">
-              <div className="bg-primary-700 rounded-2xl p-6 text-white">
-                <div className="text-5xl font-black mb-2">1655</div>
-                <div className="text-blue-100 font-semibold mb-1">
-                  Separated from Silang
-                </div>
-                <p className="text-blue-200 text-sm leading-relaxed">
-                  Indang became an independent municipality in 1655 after being
-                  separated from Silang, Cavite.
-                </p>
-              </div>
-              <div className="bg-amber-50 border border-amber-200 rounded-2xl p-6">
-                <div className="text-5xl font-black text-amber-700 mb-2">
-                  1897
-                </div>
-                <div className="text-amber-800 font-semibold mb-1">
-                  Battle of Indang
-                </div>
-                <p className="text-amber-700 text-sm leading-relaxed">
-                  Katipunan forces and Spanish troops clashed here in one of the
-                  pivotal battles of the Philippine Revolution in Cavite.
-                </p>
-              </div>
-              <div className="bg-gray-50 border border-gray-100 rounded-2xl p-6">
-                <div className="text-5xl font-black text-primary-700 mb-2">
-                  1906
-                </div>
-                <div className="text-gray-800 font-semibold mb-1">
-                  {t('history.charteredYear')}
-                </div>
-                <p className="text-gray-500 text-sm leading-relaxed">
-                  {t('history.charteredDesc')}
-                </p>
-              </div>
-              <div className="bg-gray-50 border border-gray-100 rounded-2xl p-6">
-                <div className="text-5xl font-black text-primary-700 mb-2">
-                  299m
-                </div>
-                <div className="text-gray-800 font-semibold mb-1">
-                  {t('history.elevationLabel')}
-                </div>
-                <p className="text-gray-500 text-sm leading-relaxed">
-                  {t('history.elevationDesc')}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Footer nav */}
-          <div className="flex flex-col sm:flex-row gap-3 mt-12 pt-6 border-t border-gray-100">
-            <Link
-              to="/tourism"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-gray-600 hover:text-primary-700 transition-colors"
+            <aside
+              style={{
+                flex: '1 1 280px',
+                minWidth: 0,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 16,
+              }}
             >
-              <ArrowLeft className="h-4 w-4" />
-              Back to Tourism
-            </Link>
-            <Link
-              to="/tourism/heritage"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-primary-700 hover:text-primary-900 transition-colors sm:ml-auto"
-            >
-              Explore Heritage Sites
-              <ChevronRight className="h-4 w-4" />
-            </Link>
+              <div
+                style={{ background: '#FFC20E', borderRadius: 28, padding: 28 }}
+              >
+                <div
+                  style={{ fontSize: 44, fontWeight: 700, lineHeight: 1.05 }}
+                >
+                  {festival.date}
+                </div>
+                <div style={{ marginTop: 8, fontWeight: 600 }}>Indang Day</div>
+                <p style={{ margin: '8px 0 0' }}>
+                  Marked each year with the Irok Festival.
+                </p>
+              </div>
+              <div
+                style={{
+                  background: '#fff',
+                  border: '1px solid #DCE4F2',
+                  borderRadius: 28,
+                  padding: 28,
+                }}
+              >
+                <h2 style={{ margin: 0, fontSize: 20 }}>{museum.title}</h2>
+                <p style={{ margin: '8px 0 0', color: '#3D4A68' }}>
+                  {museum.text}
+                </p>
+                <p
+                  style={{ margin: '12px 0 0', fontSize: 14, color: '#55627F' }}
+                >
+                  {museum.place}
+                  <br />
+                  {museum.hours}
+                </p>
+              </div>
+              <div
+                style={{
+                  background: '#0B1F4B',
+                  color: '#fff',
+                  borderRadius: 28,
+                  padding: 28,
+                }}
+              >
+                <h2 style={{ margin: 0, fontSize: 20 }}>Further reading</h2>
+                <ul
+                  style={{
+                    margin: '12px 0 0',
+                    paddingLeft: 18,
+                    listStyle: 'disc',
+                    color: '#E1EAFB',
+                    fontSize: 14,
+                  }}
+                >
+                  {timeline.further_reading.map(item => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </aside>
           </div>
-        </div>
-      </main>
+        </Block>
+      </ExploreLayout>
     </>
   );
 }

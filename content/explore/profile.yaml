@@ -1,0 +1,31 @@
+# `stat` is the label of the entry in municipality-profile.yaml that supplies
+# the value. Income classification is left out until 1st or 3rd class is checked.
+headline:
+  - { stat: Population, label: Population, desc: 'DTI CMCI, 2024 data' }
+  - { stat: Barangays, label: Barangays, desc: Administrative villages }
+  - { stat: Total Land Area, label: Land area, desc: 4.91% of Cavite }
+more:
+  - {
+      stat: Annual Growth Rate,
+      label: Annual growth rate,
+      desc: 2015–2020 census period,
+    }
+  - {
+      stat: Registered Voters,
+      label: Registered voters,
+      desc: 2019 COMELEC data,
+    }
+  - { stat: Elevation, label: Elevation, desc: '14°12’N, 120°53’E' }
+
+# Keys are the pillar labels in municipality-profile.yaml.
+pillars:
+  Innovation:
+    {
+      label: Innovation,
+      note: 'ICT plan, e-BPLS software, online payments: 1st',
+    }
+  Resiliency: { label: Resiliency, note: 'Local risk assessments: 1st' }
+  Infrastructure: { label: Infrastructure, note: 'IT capacity: 32nd' }
+  Economic Dynamism: { label: Economic dynamism, note: 'Cost of living: 44th' }
+  Government Efficiency:
+    { label: Government efficiency, note: 'ARTA Citizen’s Charter: 1st' }

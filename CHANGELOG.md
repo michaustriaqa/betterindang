@@ -11,6 +11,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 The displayed version in the footer (`src/components/layout/Footer.tsx`) must be kept in sync with the latest entry here.
 
+## [0.19.0] - 2026-11-29
+
+### Added
+
+- Municipal profile (`/explore/profile`) and Directory (`/explore/directory`) pages, and a section menu shared by all five Explore pages. Copy lives in `content/explore/`.
+- Explore section on Home in English and Filipino, with a separate layout below 640px.
+- Tests for the place filters, counts, phone links and barangay figures.
+
+### Changed
+
+- Explore, Tourism and History are redesigned. They and the two new pages are English only for now. Choosing a category on Tourism updates the address without a scroll jump, and an unknown category goes to `/tourism`.
+- "Municipal Profile" in the menu opens `/explore/profile`; `/statistics` stays under Government.
+- Links to `#anchors` now scroll to and focus their target.
+
+### Removed
+
+- Home: the Stats and Tourism sections (and the unused History section).
+- Tourism: tag filter, sort, category pages' own headers, listing photos, descriptions, tags and Facebook links, the @TourismIndang and Yndan links, named spring resorts, and the Pantihan Falls entry (its barangay is not on the list of 36).
+- History: stat cards, scroll animation and Filipino timeline.
+
+### Not published until confirmed
+
+- Income class (1st or 3rd), school enrolment figures, health facility hours and utility contacts.
+
+## [0.18.0] - 2026-11-29
+
+### Removed
+
+- News & Announcements (`/announcements`) and Events Calendar (`/calendar`) are offline: their routes, the Home "Latest" section and every menu, hub, footer, 404, About and sitemap link are gone, so both addresses show the 404 page. The empty `/government/news` category is disabled too. Pages, components and data files are kept in the repository.
+
+## [0.17.0] - 2026-11-29
+
+### Added
+
+- `npm run draft-update`: a local tool that drafts a website entry and Facebook caption (English and Filipino) from one pasted post, using the Gemini API. It skips posts residents do not need, checks quotes, numbers and dates against the source, and never publishes or marks anything urgent. Guide in `docs/DRAFTING-UPDATES.md`.
+- `npm test`, covering the drafting tool.
+
 ## [0.16.0] - 2026-11-29
 
 ### Added

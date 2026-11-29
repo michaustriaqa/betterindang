@@ -27,14 +27,6 @@ const LINKS: { to: string; label: Pair; desc: Pair }[] = [
     ],
   },
   {
-    to: '/announcements',
-    label: ['News & announcements', 'Balita at anunsyo'],
-    desc: [
-      'Advisories from local offices',
-      'Mga abiso mula sa mga lokal na tanggapan',
-    ],
-  },
-  {
     to: '/contact',
     label: ['Contact', 'Makipag-ugnayan'],
     desc: ['Municipal Hall and hotlines', 'Munisipyo at mga hotline'],

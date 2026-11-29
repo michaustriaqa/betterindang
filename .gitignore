@@ -68,5 +68,11 @@ terraform.rc
 .terraform.lock.hcl
 
 
+# Local output of npm run draft-update
+/drafts/
+
 # Generated at build time by scripts/fetch-visitors.js
 public/visitors.json
+
+# Design reference, not part of the site
+/docs/handoff/

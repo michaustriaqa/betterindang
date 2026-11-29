@@ -31,11 +31,6 @@ const QUICK_LINKS = [
 
 const RESOURCE_LINKS = [
   {
-    label: 'News & Announcements',
-    labelKey: 'navbar.news',
-    href: '/announcements',
-  },
-  {
     label: 'Open Data',
     labelKey: 'footer.openData',
     href: 'https://data.gov.ph',
@@ -293,7 +288,7 @@ const Footer: React.FC = () => {
             <VisitorCount />
             <div className="flex items-center gap-1.5 shrink-0 text-gray-400">
               <Box className="h-3.5 w-3.5" />
-              <span className="font-mono">v0.16.0</span>
+              <span className="font-mono">v0.19.0</span>
             </div>
           </div>
         </div>

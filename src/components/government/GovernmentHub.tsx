@@ -1,10 +1,8 @@
 import {
   Building2,
-  CalendarDays,
   ChartColumn,
   ExternalLink,
   Landmark,
-  Newspaper,
   Phone,
   Scale,
   Users,
@@ -92,24 +90,6 @@ const GROUPS: Group[] = [
     id: 'updates',
     title: ['Stay informed', 'Manatiling may alam'],
     items: [
-      {
-        to: '/announcements',
-        icon: Newspaper,
-        title: ['News & announcements', 'Balita at anunsyo'],
-        desc: [
-          'Advisories from the LGU, MDRRMO, RHU, Police and Water District.',
-          'Mga abiso mula sa LGU, MDRRMO, RHU, Pulisya at Water District.',
-        ],
-      },
-      {
-        to: '/calendar',
-        icon: CalendarDays,
-        title: ['Events calendar', 'Kalendaryo ng mga kaganapan'],
-        desc: [
-          'Festivals, health missions, drills and service interruptions.',
-          'Mga pista, medical mission, drill at pagkaantala ng serbisyo.',
-        ],
-      },
       {
         to: '/contact',
         icon: Phone,

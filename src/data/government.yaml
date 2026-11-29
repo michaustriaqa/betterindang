@@ -18,15 +18,16 @@ categories:
       - name: 'Local Officials Directory'
         slug: 'officials'
 
-  - category: 'News & Announcements'
-    slug: 'news'
-    description: 'Stay informed with the latest local government news, announcements, and policy updates from the Municipality of Indang.'
-    icon: 'Newspaper'
-    subcategories:
-      - name: 'News'
-        slug: 'news'
-      - name: 'Announcements'
-        slug: 'announcements'
+  # Offline for now (empty page):
+  # - category: 'News & Announcements'
+  #   slug: 'news'
+  #   description: 'Stay informed with the latest local government news, announcements, and policy updates from the Municipality of Indang.'
+  #   icon: 'Newspaper'
+  #   subcategories:
+  #     - name: 'News'
+  #       slug: 'news'
+  #     - name: 'Announcements'
+  #       slug: 'announcements'
 
   - category: 'Guides & Regulations'
     slug: 'guides-and-regulations'

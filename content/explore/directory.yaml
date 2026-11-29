@@ -1,0 +1,42 @@
+# Entries are unverified and carry a "Confirm" badge on the page. Opening hours,
+# utility contacts and school enrolment figures are left out until confirmed.
+health:
+  - name: Indang Main Health Center
+    note: Recently renovated, per a news item. Serves residents of Indang.
+    phone: 046-840-1705
+  - name: Rural Health Unit Birthing Home
+    note: Maternity care. A directory lists it as PhilHealth-accredited.
+    phone: 046-840-1705
+  - name: RHU TB DOTS Center
+    note: Tuberculosis treatment. Listed on J. Dimabiling Street.
+    phone: 046-840-1705
+  - name: RHU Animal Bite Treatment Center
+    note: Listed on J. Dimabiling Street.
+    phone: 046-840-1705
+
+# The number above is listed for this office, not for each facility.
+health_phone_office: Municipal Health Office
+
+schools:
+  - district: Indang I
+    names:
+      - Indang Central Elementary School
+      - Indang East Elementary School
+      - Kayquit Elementary School
+      - Kaytambog Elementary School
+      - Harasan Elementary School
+      - Tambo Balagbag Elementary School
+  - district: Indang II
+    names:
+      - Indang Integrated National High School
+      - Daine Elementary School
+      - Kaytapos Elementary School
+      - Mahabang Kahoy Cerca Elementary School
+      - Lumampong Balagbag Elementary School
+      - Cavite State University Science High School
+
+utilities:
+  - name: 'Electricity: Meralco'
+    text: Listed as the electricity provider for Indang.
+  - name: 'Water: Indang Water District'
+    text: Government-owned corporation that runs the municipal water supply.

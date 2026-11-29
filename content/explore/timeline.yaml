@@ -1,0 +1,30 @@
+events:
+  - when: Before Spain
+    title: Early settlements
+    text: Tagalog farming and trading communities live in the fertile highlands.
+  - when: '1611'
+    title: St. Gregory the Great
+    text: The parish church that anchors the town dates to this year.
+  - when: '1655'
+    title: A town of its own
+    text: Indang separates from Silang and becomes an independent municipality. The stone church is completed by the same year.
+  - when: 1896–1898
+    title: The Revolution
+    text: Known to the Katipunan as Walang Tinag, the Immovable, Indang is an active theater of the fighting.
+  - when: April 1897
+    title: Bonifacio is arrested
+    text: Andres Bonifacio is arrested in what is now Barangay Limbon. His execution later takes place in Maragondon.
+  - when: '1897'
+    title: Battle of Indang
+    text: Katipunan and Spanish forces clash here.
+  - when: '1906'
+    title: A school is founded
+    text: The Indang Intermediate School opens. It later becomes Don Severino Agricultural College, then Cavite State University.
+  - when: Today
+    title: Farms, study and visitors
+    text: 36 barangays across 74.90 km², with agriculture, the university and a growing tourism trade.
+
+further_reading:
+  - NHCP historical marker, site of Bonifacio's arrest
+  - E. Aguinaldo, Mga Gunita ng Himagsikan (1964)
+  - Cavite State University heritage publications

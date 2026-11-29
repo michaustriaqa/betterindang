@@ -21,15 +21,15 @@ const Government = lazy(() => import('./pages/Government'));
 const Statistics = lazy(() => import('./pages/Statistics'));
 const Legislative = lazy(() => import('./pages/Legislative'));
 const Transparency = lazy(() => import('./pages/Transparency'));
-const Explore = lazy(() => import('./pages/Explore'));
+const Explore = lazy(() => import('./pages/explore/ExploreHub'));
+const ExploreProfile = lazy(() => import('./pages/explore/Profile'));
+const ExploreDirectory = lazy(() => import('./pages/explore/Directory'));
 const Tourism = lazy(() => import('./pages/Tourism'));
 const IndangHistory = lazy(() => import('./pages/IndangHistory'));
 const ExecutiveDirectory = lazy(() => import('./pages/ExecutiveDirectory'));
 const SangguniangBayan = lazy(() => import('./pages/SangguniangBayan'));
 const Sitemap = lazy(() => import('./pages/Sitemap'));
 const NotFound = lazy(() => import('./pages/NotFound'));
-const Announcements = lazy(() => import('./pages/Announcements'));
-const EventsCalendar = lazy(() => import('./pages/EventsCalendar'));
 const Contact = lazy(() => import('./pages/Contact'));
 const About = lazy(() => import('./pages/About'));
 const Accessibility = lazy(() => import('./pages/Accessibility'));
@@ -92,12 +92,17 @@ function App() {
                   <Route path="/legislative" element={<Legislative />} />
                   <Route path="/transparency" element={<Transparency />} />
                   <Route path="/explore" element={<Explore />} />
+                  <Route path="/explore/profile" element={<ExploreProfile />} />
+                  <Route
+                    path="/explore/directory"
+                    element={<ExploreDirectory />}
+                  />
                   <Route path="/tourism/history" element={<IndangHistory />} />
-                  <Route path="/tourism/:category" element={<Tourism />} />
-                  <Route path="/tourism" element={<Tourism />} />
+                  {/* One route, so the search text survives a chip change. */}
+                  <Route path="/tourism/:category?" element={<Tourism />} />
                   <Route path="/sitemap" element={<Sitemap />} />
-                  <Route path="/announcements" element={<Announcements />} />
-                  <Route path="/calendar" element={<EventsCalendar />} />
+                  {/* Offline for now: pages/Announcements and
+                      pages/EventsCalendar are kept but not routed. */}
                   <Route path="/contact" element={<Contact />} />
                   <Route path="/about" element={<About />} />
                   <Route path="/accessibility" element={<Accessibility />} />

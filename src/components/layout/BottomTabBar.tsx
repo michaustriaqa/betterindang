@@ -25,14 +25,14 @@ const TABS: Tab[] = [
     labelKey: 'navbar.government',
     label: 'Government',
     icon: Landmark,
-    match: ['/government', '/transparency', '/legislative', '/announcements'],
+    match: ['/government', '/transparency', '/legislative'],
   },
   {
     to: '/explore',
     labelKey: 'navbar.tabExplore',
     label: 'Explore',
     icon: Compass,
-    match: ['/explore', '/tourism', '/calendar', '/statistics'],
+    match: ['/explore', '/tourism', '/statistics'],
   },
   {
     to: '/contact',

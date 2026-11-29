@@ -109,16 +109,6 @@ const RESOURCES: Resource[] = [
     external: true,
     icon: Download,
   },
-  {
-    title: ['News & announcements', 'Balita at anunsyo'],
-    desc: [
-      'Advisories and notices from the LGU and local offices, each linked to its original post.',
-      'Mga abiso mula sa LGU at mga lokal na tanggapan, may link sa orihinal na post.',
-    ],
-    href: '/announcements',
-    external: false,
-    icon: FileText,
-  },
 ];
 
 export default function Transparency() {

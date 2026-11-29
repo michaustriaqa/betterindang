@@ -5,7 +5,6 @@ import {
   Phone,
   Landmark,
   MapPin,
-  Newspaper,
   Rows3,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -123,20 +122,13 @@ export default function Sitemap() {
           label: isFil ? 'Kasaysayan ng Indang' : 'History of Indang',
           href: '/tourism/history',
         },
-      ],
-    },
-    {
-      icon: Newspaper,
-      label: isFil ? 'Balita at kaganapan' : 'News & events',
-      href: '/announcements',
-      links: [
         {
-          label: isFil ? 'Balita at anunsyo' : 'News & announcements',
-          href: '/announcements',
+          label: isFil ? 'Profile ng bayan' : 'Municipal profile',
+          href: '/explore/profile',
         },
         {
-          label: isFil ? 'Kalendaryo ng mga kaganapan' : 'Events calendar',
-          href: '/calendar',
+          label: isFil ? 'Direktoryo' : 'Directory',
+          href: '/explore/directory',
         },
       ],
     },

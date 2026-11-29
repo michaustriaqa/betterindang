@@ -1,15 +1,43 @@
 import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigationType } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
 
 export default function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash, key, state } = useLocation();
+  const navigationType = useNavigationType();
   const [visible, setVisible] = useState(false);
+
+  // Only for in-place URL updates (filter chips), so that coming back to such
+  // an address later still starts at the top.
+  const keepPosition =
+    navigationType === 'REPLACE' && Boolean(state?.preserveScroll);
 
   // Scroll to top on route change
   useEffect(() => {
+    if (hash || keepPosition) return;
     window.scrollTo(0, 0);
+    // Only a new path resets the position, not a state or hash change on it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
+
+  // Scroll to #anchors. Pages load lazily, so wait for the target to appear.
+  useEffect(() => {
+    if (!hash) return;
+    const id = decodeURIComponent(hash.slice(1));
+    const deadline = Date.now() + 3000;
+    let frame = 0;
+    const tick = () => {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView();
+        target.focus({ preventScroll: true });
+      } else if (Date.now() < deadline) {
+        frame = requestAnimationFrame(tick);
+      }
+    };
+    tick();
+    return () => cancelAnimationFrame(frame);
+  }, [pathname, hash, key]);
 
   // Show button after scrolling 400px
   useEffect(() => {

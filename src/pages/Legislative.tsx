@@ -1,11 +1,4 @@
-import {
-  BookOpen,
-  ExternalLink,
-  FileSearch,
-  Megaphone,
-  Scale,
-  Users,
-} from 'lucide-react';
+import { BookOpen, ExternalLink, FileSearch, Scale, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import Reveal from '../components/ui/Reveal';
@@ -54,16 +47,6 @@ const ACTIONS: Action[] = [
     desc: [
       'Ask for copies of ordinances, resolutions and session records.',
       'Humingi ng kopya ng ordinansa, resolusyon at tala ng sesyon.',
-    ],
-  },
-  {
-    to: '/announcements',
-    external: false,
-    icon: Megaphone,
-    title: ['News & announcements', 'Balita at anunsyo'],
-    desc: [
-      'Notices from the LGU and local offices, linked to the original post.',
-      'Mga abiso mula sa LGU at mga lokal na tanggapan, may link sa orihinal.',
     ],
   },
 ];

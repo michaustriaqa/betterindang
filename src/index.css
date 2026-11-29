@@ -203,6 +203,80 @@
   background-color: #f3f4f6;
 }
 
+/* ── Explore pages ─────────────────────────────────────────────── */
+/* The design is drawn in content-box, so its widths and wrap points only
+   match with the preflight border-box undone. Unlayered on purpose. */
+.explore-scope {
+  width: 100%;
+  background: #f4f7fc;
+  color: #0b1f4b;
+  font-family: 'Inter Variable', Inter, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.explore-scope
+  :where(
+    div,
+    section,
+    nav,
+    a,
+    span,
+    article,
+    aside,
+    ol,
+    ul,
+    li,
+    h1,
+    h2,
+    h3,
+    p
+  ) {
+  box-sizing: content-box;
+}
+
+.explore-scope :where(h1, h2, h3) {
+  font-weight: 700;
+}
+
+.explore-scope a:hover {
+  text-decoration: underline;
+}
+
+.explore-scope :focus-visible {
+  outline: 2px solid #1558c0;
+  outline-offset: 2px;
+}
+
+/* Anchor targets: focused by ScrollToTop, kept clear of the sticky header. */
+.explore-scope [tabindex='-1'] {
+  scroll-margin-top: 96px;
+  outline: none;
+}
+
+.explore-search:focus-within {
+  outline: 2px solid #1558c0;
+  outline-offset: 2px;
+}
+
+.explore-search input:focus-visible {
+  outline: none;
+}
+
+.explore-narrow {
+  display: none;
+}
+
+@media (max-width: 639.98px) {
+  .explore-wide {
+    display: none;
+  }
+
+  .explore-narrow {
+    display: block;
+  }
+}
+
 /* ── Accessibility ─────────────────────────────────────────────── */
 @layer base {
   :focus-visible {

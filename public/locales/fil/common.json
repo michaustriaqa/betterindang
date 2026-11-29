@@ -151,6 +151,39 @@
       }
     }
   },
+  "exploreHome": {
+    "title": "Tuklasin ang Indang",
+    "text": "Mga spring resort, bukid, at pamanang lugar sa mataas na bahagi ng Cavite.",
+    "textShort": "Mga spring resort, bukid, at pamanang lugar sa mataas na bahagi ng Cavite.",
+    "seeAll": "Tingnan ang lahat ng {{total}} lugar",
+    "church": {
+      "title": "Simbahan ng St. Gregory the Great",
+      "text": "Poblacion · mula pa noong 1611",
+      "alt": "Harapan ng Simbahan ng St. Gregory the Great"
+    },
+    "shrine": {
+      "title": "Bonifacio Shrine",
+      "text": "Barangay Limbon",
+      "alt": "Bonifacio Shrine"
+    },
+    "university": {
+      "title": "Cavite State University",
+      "text": "Pangunahing kampus",
+      "alt": "Pangunahing kampus ng Cavite State University"
+    },
+    "categories": {
+      "resorts": "Resort at pool",
+      "events": "Okasyon at tuluyan",
+      "farms": "Sakahan at agri-tour",
+      "heritage": "Pamana at kultura",
+      "restaurants": "Café at kainan",
+      "adventure": "Pakikipagsapalaran"
+    },
+    "festival": "Irok Festival at Araw ng Indang",
+    "festivalDate": "Tuwing Disyembre 1.",
+    "history": "Kasaysayan",
+    "profile": "Profile ng bayan"
+  },
   "leadership": {
     "title": "Pamunuan ng Munisipyo",
     "cityMayor": "Alkalde ng Munisipyo",
@@ -181,7 +214,7 @@
     "title": "Pinakabagong Balita at Mga Update"
   },
   "footer": {
-    "copyright": "© 2026 BetterIndang.org · CC0 1.0 Universal · v0.16.0",
+    "copyright": "© 2026 BetterIndang.org · CC0 1.0 Universal · v0.19.0",
     "about": "Tungkol sa Portal",
     "sitemap": "Sitemap",
     "accessibility": "Aksesibilidad",

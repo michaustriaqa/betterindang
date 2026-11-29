@@ -11,6 +11,8 @@ npm run lint         # Run ESLint
 npm run lint:fix     # Auto-fix ESLint issues
 npm run format       # Format with Prettier
 npm run dev:yaml     # Convert YAML to JSON, then start dev server
+npm test             # Run script tests (node:test, offline)
+npm run draft-update # Draft an update from a pasted post (docs/DRAFTING-UPDATES.md)
 npm run setup        # Interactive setup script for new installations
 ```
 
@@ -35,10 +37,17 @@ This is a React 19 + TypeScript + Vite app for Philippine Local Government Units
 - `/government/legislative` / `/legislative` — Legislative page
 - `/statistics` — Statistics page (YAML-driven municipality profile + barangay data)
 - `/transparency` — Transparency page
-- `/tourism` / `/tourism/:category` — Tourism page
+- `/explore` — Explore hub; `/explore/profile` and `/explore/directory` — its sub pages
+- `/tourism` / `/tourism/:category` — Tourism page (the category pre-selects a filter chip; unknown ones redirect to `/tourism`)
+- `/tourism/history` — History page
+
+The five Explore pages share `src/components/explore/ExploreLayout.tsx` and are English only. They sit in `.explore-scope` (content-box sizing, see `index.css`) and use exact design values as inline styles. Their copy is in `content/explore/*.yaml`; `docs/handoff/` is local design reference and is not committed.
+
 - `/sitemap` — Sitemap page
 - `/:documentSlug` / `/:lang/:documentSlug` — Generic document viewer (markdown content)
 - `*` — NotFound (404) page
+
+> Offline: `src/pages/Announcements.tsx` and `src/pages/EventsCalendar.tsx` (with `LatestUpdatesSection`, `AddViaEmail`, `src/data/updates.ts`, `content/updates/`) are kept but deliberately not routed or linked.
 
 > Note: more specific routes (e.g. the Yakap and `/government/departments/*` routes) are declared before their generic `:category`/`:documentSlug` counterparts so they match first.
 

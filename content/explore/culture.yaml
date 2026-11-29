@@ -1,0 +1,32 @@
+produce:
+  - name: Kalamay Indang
+    text: "The town's signature sticky rice sweet, rich in coconut milk."
+  - name: Coffee
+    text: Robusta, Arabica and Barako beans from highland farms.
+  - name: Dragon fruit
+    text: Plantations in Calumpang and Buna Lejos.
+  - name: Kaong and sasa
+    text: Sugar palm fruit and palm vinegar.
+
+weaving:
+  title: Loom weaving
+  text: The MKC Weavers Association keeps the traditional loom craft going. Yndan (@yndanph on Instagram) turns the weave into modern pieces.
+
+nature:
+  title: Rivers, springs and falls
+  # The design's Pantihan Falls sentence is left out: no Barangay Pantihan is
+  # on the list of Indang's 36 barangays. Restore it once the location is checked.
+  text: The Ik-ik, Banaba and Labac rivers border the town. Ask the barangay about access and safety before going.
+
+museum:
+  title: Indang Community Museum
+  text: Artifacts and stories of the revolutionary and farming past.
+  place: Poblacion
+  hours: Mon–Fri 8AM–5PM · Sat 8AM–4PM
+
+festival:
+  date: Dec 1
+  name: Irok Festival and Indang Day
+  text: Street dancing in costumes made from the fibers and leaves of the irok (sugar palm), the source of kaong.
+  details: Indang Day, December 1, marks the 1655 founding. The Irok Festival honors the irok palm with a float parade, street dancing, sports and a lantern contest made of irok leaves.
+  facebook: https://www.facebook.com/LGUIndangCavite
