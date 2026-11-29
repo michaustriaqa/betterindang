@@ -1,137 +1,154 @@
-import { Link } from 'react-router-dom';
-import {
-  Home,
-  ArrowLeft,
-  Briefcase,
-  Building2,
-  MapPin,
-  BarChart3,
-} from 'lucide-react';
+import { ArrowLeft, Home } from 'lucide-react';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import SEO from '../components/SEO';
 import Reveal from '../components/ui/Reveal';
+import { useTranslation } from '../hooks/useTranslation';
 
-const QUICK_LINKS = [
+type Pair = [en: string, fil: string];
+
+const LINKS: { to: string; label: Pair; desc: Pair }[] = [
   {
-    label: 'Services',
-    description: 'Find government services',
-    href: '/services',
-    icon: Briefcase,
-    color: 'text-blue-600 bg-blue-50 border-blue-100',
+    to: '/services',
+    label: ['Services', 'Mga Serbisyo'],
+    desc: ['Find a government service', 'Maghanap ng serbisyo ng pamahalaan'],
   },
   {
-    label: 'Government',
-    description: 'Offices & departments',
-    href: '/government',
-    icon: Building2,
-    color: 'text-primary-600 bg-primary-50 border-primary-100',
+    to: '/government',
+    label: ['Government', 'Pamahalaan'],
+    desc: ['Officials, offices and budget', 'Mga opisyal, tanggapan at badyet'],
   },
   {
-    label: 'Tourism',
-    description: 'Explore Indang',
-    href: '/tourism',
-    icon: MapPin,
-    color: 'text-green-600 bg-green-50 border-green-100',
+    to: '/explore',
+    label: ['Explore Indang', 'Tuklasin ang Indang'],
+    desc: [
+      'Places to visit and local history',
+      'Mga lugar at lokal na kasaysayan',
+    ],
   },
   {
-    label: 'Statistics',
-    description: 'Local data & figures',
-    href: '/statistics',
-    icon: BarChart3,
-    color: 'text-orange-600 bg-orange-50 border-orange-100',
+    to: '/announcements',
+    label: ['News & announcements', 'Balita at anunsyo'],
+    desc: [
+      'Advisories from local offices',
+      'Mga abiso mula sa mga lokal na tanggapan',
+    ],
+  },
+  {
+    to: '/contact',
+    label: ['Contact', 'Makipag-ugnayan'],
+    desc: ['Municipal Hall and hotlines', 'Munisipyo at mga hotline'],
+  },
+  {
+    to: '/sitemap',
+    label: ['Sitemap', 'Mapa ng Site'],
+    desc: ['Every page in one list', 'Lahat ng pahina sa iisang listahan'],
   },
 ];
 
 const NotFound = () => {
+  const { currentLanguage } = useTranslation();
+  const isFil = currentLanguage === 'fil';
+  const i = isFil ? 1 : 0;
+  const navigate = useNavigate();
+  const [query, setQuery] = useState('');
+
+  const onSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (query.trim())
+      navigate(`/services?q=${encodeURIComponent(query.trim())}`);
+  };
+
   return (
     <>
       <SEO
-        title="Page Not Found"
+        title={isFil ? 'Hindi Nahanap ang Pahina' : 'Page Not Found'}
         description="The page you are looking for does not exist."
       />
-      <main className="flex-1 bg-gray-50">
-        {/* Hero band */}
-        <div className="relative overflow-hidden bg-gradient-to-br from-primary-700 via-primary-600 to-primary-500">
-          {/* Decorative blobs */}
-          <div
+      <main className="flex-grow">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-16 pb-10 text-center">
+          <p
             aria-hidden
-            className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-white/5"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -bottom-16 -left-16 h-64 w-64 rounded-full bg-white/5"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-white/[0.03]"
-          />
+            className="text-[7rem] sm:text-[9rem] font-bold leading-none tracking-tight text-sun select-none"
+          >
+            404
+          </p>
+          <h1 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">
+            {isFil
+              ? 'Hindi namin mahanap ang pahinang iyan'
+              : 'We can’t find that page'}
+          </h1>
+          <p className="mt-3 text-lg text-gray-600">
+            {isFil
+              ? 'Maaaring luma na ang link, o hindi pa naisusulat ang pahina.'
+              : 'The link may be old, or the page has not been written yet.'}
+          </p>
 
-          <div className="relative container mx-auto px-4 py-20 text-center">
-            {/* 404 number */}
-            <p className="text-[120px] sm:text-[160px] font-black leading-none text-white/10 select-none mb-0">
-              404
-            </p>
-            <div className="-mt-8 sm:-mt-12">
-              <span className="inline-block bg-white/10 border border-white/20 text-white text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-4">
-                Page Not Found
-              </span>
-              <h1 className="text-3xl sm:text-4xl font-bold text-white mb-3">
-                Details coming soon
-              </h1>
-              <p className="text-primary-200 text-base sm:text-lg max-w-md mx-auto mb-8">
-                This page is either under construction or doesn&apos;t exist
-                yet. Check back soon — we&apos;re constantly improving.
-              </p>
+          <form
+            onSubmit={onSearch}
+            className="mx-auto mt-8 flex max-w-md items-center gap-2 rounded-full border border-line bg-white pl-5 pr-1.5 py-1.5 focus-within:ring-2 focus-within:ring-primary-700"
+          >
+            <label htmlFor="nf-q" className="sr-only">
+              {isFil ? 'Maghanap ng serbisyo' : 'Search services'}
+            </label>
+            <input
+              id="nf-q"
+              type="search"
+              value={query}
+              onChange={e => setQuery(e.target.value)}
+              placeholder={
+                isFil ? 'Maghanap ng serbisyo...' : 'Search for a service...'
+              }
+              className="flex-1 min-w-0 h-11 bg-transparent text-base outline-none placeholder-gray-500"
+            />
+            <button
+              type="submit"
+              className="h-11 px-6 rounded-full bg-primary-800 text-white text-sm font-semibold hover:bg-primary-700 transition-colors"
+            >
+              {isFil ? 'Maghanap' : 'Search'}
+            </button>
+          </form>
 
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                <Link
-                  to="/"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-primary-700 font-semibold hover:bg-primary-50 transition-colors shadow-lg shadow-primary-900/20"
-                >
-                  <Home className="h-4 w-4" />
-                  Back to Homepage
-                </Link>
-                <button
-                  onClick={() => window.history.back()}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 border border-white/20 text-white font-semibold hover:bg-white/20 transition-colors"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                  Go Back
-                </button>
-              </div>
-            </div>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+            <Link
+              to="/"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary-800 px-7 text-sm font-semibold text-white hover:bg-primary-700"
+            >
+              <Home className="h-4 w-4" aria-hidden />
+              {isFil ? 'Bumalik sa Home' : 'Back to Home'}
+            </Link>
+            <button
+              type="button"
+              onClick={() => window.history.back()}
+              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line bg-white px-7 text-sm font-semibold text-gray-900 hover:bg-primary-50"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden />
+              {isFil ? 'Bumalik' : 'Go back'}
+            </button>
           </div>
         </div>
 
-        {/* Quick links */}
-        <Reveal className="container mx-auto px-4 py-14">
-          <p className="text-center text-sm font-semibold uppercase tracking-widest text-gray-400 mb-8">
-            You might be looking for
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
-            {QUICK_LINKS.map(
-              ({ label, description, href, icon: Icon, color }) => (
+        <Reveal className="max-w-5xl mx-auto px-4 sm:px-6 pb-16">
+          <h2 className="text-center text-sm font-semibold text-gray-600 mb-4">
+            {isFil ? 'Baka ito ang hinahanap mo' : 'You might be looking for'}
+          </h2>
+          <ul className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            {LINKS.map(l => (
+              <li key={l.to}>
                 <Link
-                  key={href}
-                  to={href}
-                  className="group flex flex-col items-start gap-3 p-5 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all"
+                  to={l.to}
+                  className="block h-full rounded-3xl border border-line bg-white p-5 transition-colors hover:border-primary-300"
                 >
-                  <span
-                    className={`inline-flex items-center justify-center h-10 w-10 rounded-xl border ${color}`}
-                  >
-                    <Icon className="h-5 w-5" />
+                  <span className="block text-lg font-semibold text-gray-900">
+                    {l.label[i]}
                   </span>
-                  <div>
-                    <p className="font-semibold text-gray-900 text-sm group-hover:text-primary-600 transition-colors">
-                      {label}
-                    </p>
-                    <p className="text-xs text-gray-500 mt-0.5">
-                      {description}
-                    </p>
-                  </div>
+                  <span className="mt-1 block text-sm text-gray-600">
+                    {l.desc[i]}
+                  </span>
                 </Link>
-              )
-            )}
-          </div>
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </main>
     </>

@@ -27,9 +27,16 @@ const urls = [];
 urls.push(url('/', '1.0', 'weekly'));
 urls.push(url('/services', '0.9', 'weekly'));
 urls.push(url('/government', '0.9', 'weekly'));
+urls.push(url('/explore', '0.9', 'weekly'));
 urls.push(url('/tourism', '0.9', 'weekly'));
 urls.push(url('/statistics', '0.7', 'monthly'));
 urls.push(url('/transparency', '0.7', 'monthly'));
+urls.push(url('/announcements', '0.7', 'daily'));
+urls.push(url('/calendar', '0.7', 'daily'));
+urls.push(url('/contact', '0.6', 'monthly'));
+urls.push(url('/about', '0.4', 'monthly'));
+urls.push(url('/accessibility', '0.4', 'monthly'));
+urls.push(url('/tourism/history', '0.6', 'monthly'));
 urls.push(url('/sitemap', '0.5', 'monthly'));
 
 // Services
@@ -48,9 +55,10 @@ for (const cat of servicesData.categories) {
 // Government
 const govData = readYaml(join(ROOT, 'src/data/government.yaml'));
 for (const cat of govData.categories) {
-  urls.push(url(`/government/${cat.slug}`, '0.8', 'weekly'));
   const indexPath = join(ROOT, `content/government/${cat.slug}/index.yaml`);
+  // Categories without content render blank, so keep them out of the sitemap.
   if (existsSync(indexPath)) {
+    urls.push(url(`/government/${cat.slug}`, '0.8', 'weekly'));
     const index = readYaml(indexPath);
     for (const page of index.pages ?? []) {
       if (page.slug) {
