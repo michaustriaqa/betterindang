@@ -85,7 +85,7 @@
     },
     {
       "office": "Municipal Disaster Risk Reduction & Management Office (MDRRMO)",
-      "telephone": "0961-992-1998",
+      "telephone": "0952-652-9265",
       "in_charge": ""
     },
     {
@@ -140,7 +140,9 @@
   ],
 
   "emergency_hotlines": [
-    { "office": "MDRRMO", "number": "0961-992-1998" },
+    { "office": "MDRRMO", "number": "0952-652-9265" },
+    { "office": "MDRRMO (2nd mobile)", "number": "0969-518-7504" },
+    { "office": "MDRRMO landline", "number": "(046) 433-9220" },
     { "office": "Bureau of Fire Protection (BFP)", "number": "(046) 415-1217" },
     { "office": "Philippine National Police (PNP)", "number": "0949-184-9145" },
     { "office": "Municipal Health Office (MHO)", "number": "(046) 840-1705" }

@@ -19,13 +19,14 @@
     "police": "Municipal Police Station",
     "hospital": "Municipal Health Office",
     "fire": "Municipal Fire Station",
-    "mdrrmo": "MDRRMO"
+    "mdrrmo": "MDRRMO",
+    "mdrrmo2": "MDRRMO (2nd mobile)"
   },
   "emergencyHotlines": {
     "title": "Indang Emergency Hotlines",
     "mdrrmo": {
       "name": "MDRRMO",
-      "numbers": ["0961-992-1998", "0952-652-9265", "046-433-9220"]
+      "numbers": ["0952-652-9265", "0969-518-7504", "046-433-9220"]
     },
     "fire": {
       "name": "Municipal Fire Station",
@@ -214,7 +215,7 @@
     "title": "Latest News & Updates"
   },
   "footer": {
-    "copyright": "© 2026 BetterIndang.org · CC0 1.0 Universal · v0.19.0",
+    "copyright": "© 2026 BetterIndang.org · CC0 1.0 Universal · v0.19.1",
     "about": "About the Portal",
     "sitemap": "Sitemap",
     "accessibility": "Accessibility",

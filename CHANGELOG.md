@@ -11,6 +11,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 The displayed version in the footer (`src/components/layout/Footer.tsx`) must be kept in sync with the latest entry here.
 
+## [0.19.1] - 2026-11-29
+
+### Fixed
+
+- MDRRMO emergency numbers: 0952-652-9265, 0969-518-7504 and (046) 433-9220, from the MDRRMO post of 5 November 2026. 0961-992-1998 is removed because that post does not list it. The second mobile is a new entry in the top bar, Home and Contact; the office directory lists all three.
+- Municipal Hall telephone area code in the municipality profile: (046), not (213).
+
+### Removed
+
+- The placeholder-looking 0928-123-4567 from the PhilHealth YAKAP page and guide.
+
 ## [0.19.0] - 2026-11-29
 
 ### Added

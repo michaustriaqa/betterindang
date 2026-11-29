@@ -19,13 +19,14 @@
     "police": "Himpilan ng Pulisya",
     "hospital": "Tanggapan ng Kalusugan",
     "fire": "Himpilan ng Bombero",
-    "mdrrmo": "MDRRMO"
+    "mdrrmo": "MDRRMO",
+    "mdrrmo2": "MDRRMO (ika-2 mobile)"
   },
   "emergencyHotlines": {
     "title": "Mga Emergency Hotline ng Indang",
     "mdrrmo": {
       "name": "MDRRMO",
-      "numbers": ["0961-992-1998", "0952-652-9265", "046-433-9220"]
+      "numbers": ["0952-652-9265", "0969-518-7504", "046-433-9220"]
     },
     "fire": {
       "name": "Himpilan ng Bombero",
@@ -214,7 +215,7 @@
     "title": "Pinakabagong Balita at Mga Update"
   },
   "footer": {
-    "copyright": "© 2026 BetterIndang.org · CC0 1.0 Universal · v0.19.0",
+    "copyright": "© 2026 BetterIndang.org · CC0 1.0 Universal · v0.19.1",
     "about": "Tungkol sa Portal",
     "sitemap": "Sitemap",
     "accessibility": "Aksesibilidad",
