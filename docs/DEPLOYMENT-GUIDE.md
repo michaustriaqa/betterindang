@@ -1,10 +1,47 @@
 # 🚀 Deployment Guide for Local Government Websites
 
-This guide covers deploying your local government website to various platforms, with a focus on Vercel (recommended) and other alternatives.
+This guide covers deploying your local government website to various platforms, with a focus on Cloudflare Workers (used by BetterIndang) and alternatives.
 
-## 🌟 Recommended: Deploy to Vercel
+## ☁️ Cloudflare Workers (used by BetterIndang)
 
-Vercel is the recommended platform for local government websites because it offers:
+The site is served as static assets, with no Worker script. `wrangler.jsonc` holds
+the settings, including the fallback to `index.html` that makes deep links work.
+
+### Create the project
+
+1. In the Cloudflare dashboard, open **Workers & Pages**, create a Worker from
+   the GitHub repository and name it `betterindang` (it must match `name` in
+   `wrangler.jsonc`).
+2. Set the production branch to `main`, the build command to `npm run build` and
+   the deploy command to `npx wrangler deploy`. The production branch must
+   contain `wrangler.jsonc`.
+3. In **Settings > Build > Build variables and secrets**, add `NODE_VERSION` =
+   `22`, any `VITE_*` variables in use, and the visitor counter variables
+   described below. Runtime variables are not visible to the build.
+4. Copy any custom headers or redirects from the previous host.
+5. Test on the `*.workers.dev` address: refresh a deep link, switch language and
+   check the visitor counter.
+
+To check the configuration without deploying, run `npm run build` and then
+`npx wrangler deploy --dry-run`.
+
+### Move the domain
+
+A Workers custom domain needs its DNS zone on Cloudflare.
+
+1. Add the domain to Cloudflare and compare the imported records with the old DNS
+   provider.
+2. If DNSSEC is on, turn it off and wait for the old DS record to expire.
+   Otherwise the domain can stop resolving.
+3. Change the nameservers at the registrar to the ones Cloudflare gives you.
+4. When the zone is active, delete the root and `www` records that point to the
+   old host, then add both hostnames as custom domains of the Worker straight
+   away. Expect a short gap.
+5. Keep the old host and DNS zone for about a week as a rollback.
+
+## Alternative: Deploy to Vercel
+
+Vercel offers:
 
 - Free hosting for public projects
 - Automatic deployments from GitHub
@@ -93,8 +130,8 @@ succeeds and the counter simply does not appear.
    account's email as a **Viewer**.
 3. In **Admin > Property details**, copy the numeric **Property ID** (not the
    `G-XXXX` measurement ID).
-4. In your host's **build environment variables** (AWS Amplify: App settings >
-   Environment variables), add:
+4. In your host's **build environment variables** (Cloudflare: Settings >
+   Build > Build variables and secrets), add:
    - `GA_PROPERTY_ID` = the numeric property ID
    - `GA_SERVICE_ACCOUNT_JSON` = the entire JSON key file contents
 5. Redeploy. The number is as fresh as the last build.
@@ -102,14 +139,15 @@ succeeds and the counter simply does not appear.
 Never commit the key and never prefix these variables with `VITE_`.
 The figure counts GA sessions, so visitors with ad blockers are not included.
 
-### Daily refresh (AWS Amplify)
+### Daily refresh (Cloudflare)
 
 The number only updates when the site is rebuilt. To rebuild daily:
 
-1. In Amplify, go to **Hosting > Build settings > Incoming webhooks**, create a
-   webhook for the production branch and copy its URL.
+1. In the Worker, go to **Settings > Builds > Deploy Hooks**, create a hook for
+   the production branch and copy its URL. Anyone with the URL can start a build,
+   so keep it private.
 2. In GitHub, go to **Settings > Secrets and variables > Actions** and add a
-   repository secret named `AMPLIFY_BUILD_HOOK` with that URL.
+   repository secret named `CLOUDFLARE_DEPLOY_HOOK` with that URL.
 3. The workflow `.github/workflows/refresh-visitors.yml` posts to it once a day.
    It does nothing while the secret is unset.
 
@@ -208,170 +246,6 @@ npm run build
 - **HTTPS support** (SSL certificate)
 - **Custom domain** capability
 - **CDN** (recommended for performance)
-
-### Option 4: AWS S3 with Terraform
-
-Deploy to AWS S3 using Infrastructure as Code (Terraform) for full control and scalability.
-
-#### Prerequisites
-
-```bash
-# Install AWS CLI
-brew install awscli  # macOS
-# or download from https://aws.amazon.com/cli/
-
-# Configure AWS credentials
-aws configure
-
-# Install Terraform
-brew install terraform  # macOS
-# or download from https://www.terraform.io/downloads
-```
-
-#### Setup and Deploy
-
-```bash
-# 1. Build your application
-npm run build
-
-# 2. Navigate to terraform directory
-cd terraform
-
-# 3. Copy example configuration
-cp terraform.tfvars.example terraform.tfvars
-
-# 4. Edit terraform.tfvars with your settings
-# Required: Set a globally unique bucket_name
-vi terraform.tfvars
-
-# 5. Initialize Terraform
-terraform init
-
-# 6. Preview changes
-terraform plan
-
-# 7. Deploy to AWS
-terraform apply
-```
-
-#### Configuration (terraform.tfvars)
-
-```hcl
-# AWS region for your S3 bucket
-aws_region = "ap-southeast-1"
-
-# Globally unique bucket name (lowercase, no spaces)
-bucket_name = "your-city-gov-website"
-
-# Path to built files (relative to terraform directory)
-dist_folder_path = "../dist"
-
-# Optional: Custom tags
-tags = {
-  Project     = "BetterLocalGov"
-  Environment = "production"
-  LGU         = "Municipality of Indang"
-  ManagedBy   = "Terraform"
-}
-```
-
-#### Updating Your Site
-
-After making changes:
-
-```bash
-# 1. Rebuild the application
-npm run build
-
-# 2. Apply Terraform changes (from terraform directory)
-cd terraform
-terraform apply
-```
-
-Terraform will automatically detect changed files and update only what's necessary.
-
-#### What Gets Created
-
-- **S3 Bucket**: Public bucket configured for static website hosting
-- **Website Configuration**: Index and error documents configured
-- **Public Access Policy**: Allows public read access to website files
-- **File Upload**: All dist/ contents uploaded with correct MIME types
-
-#### Terraform Outputs
-
-After deployment, you'll receive:
-
-- **website_url**: Your public S3 website URL
-- **bucket_name**: S3 bucket identifier
-- **bucket_arn**: AWS bucket ARN
-- **files_uploaded**: Number of files deployed
-
-#### Cost Considerations
-
-- **S3 Storage**: ~$0.023 per GB/month
-- **Data Transfer**: First 100 GB/month free (AWS Free Tier)
-- **Requests**: Minimal cost for typical traffic
-- **Total**: Usually < $5/month for small sites
-
-#### Adding CloudFront CDN (Optional)
-
-For HTTPS and better performance, add CloudFront to your Terraform configuration:
-
-```hcl
-# Add to main.tf
-resource "aws_cloudfront_distribution" "website" {
-  origin {
-    domain_name = aws_s3_bucket_website_configuration.website.website_endpoint
-    origin_id   = "S3-Website"
-
-    custom_origin_config {
-      http_port              = 80
-      https_port             = 443
-      origin_protocol_policy = "http-only"
-      origin_ssl_protocols   = ["TLSv1.2"]
-    }
-  }
-
-  enabled             = true
-  default_root_object = "index.html"
-
-  default_cache_behavior {
-    target_origin_id       = "S3-Website"
-    viewer_protocol_policy = "redirect-to-https"
-
-    allowed_methods = ["GET", "HEAD", "OPTIONS"]
-    cached_methods  = ["GET", "HEAD"]
-
-    forwarded_values {
-      query_string = false
-      cookies {
-        forward = "none"
-      }
-    }
-  }
-
-  restrictions {
-    geo_restriction {
-      restriction_type = "none"
-    }
-  }
-
-  viewer_certificate {
-    cloudfront_default_certificate = true
-  }
-}
-```
-
-#### Cleaning Up Resources
-
-To remove all AWS resources:
-
-```bash
-cd terraform
-terraform destroy
-```
-
-**Note**: See [terraform/README.md](terraform/README.md) for detailed documentation.
 
 ## 🔧 Environment-Specific Configurations
 

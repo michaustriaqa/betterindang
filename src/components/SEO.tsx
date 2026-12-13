@@ -1,4 +1,6 @@
 import { Helmet } from 'react-helmet-async';
+import { useLocation } from 'react-router-dom';
+import { SITE_URL, pageUrl } from '../lib/siteUrl';
 
 interface SEOProps {
   title?: string;
@@ -9,6 +11,8 @@ interface SEOProps {
   type?: string;
   siteName?: string;
   lang?: string;
+  /** For "not found" states: keeps the address out of search results. */
+  noindex?: boolean;
   structuredData?: object | object[];
 }
 
@@ -21,8 +25,10 @@ export default function SEO({
   type = 'website',
   siteName = import.meta.env.VITE_GOVERNMENT_NAME || 'Local Government Website',
   lang,
+  noindex = false,
   structuredData,
 }: SEOProps) {
+  const { pathname } = useLocation();
   const defaultTitle = `${siteName} - Official Government Website`;
   const defaultDescription =
     import.meta.env.VITE_SITE_DESCRIPTION ||
@@ -34,9 +40,9 @@ export default function SEO({
   const fullTitle = title ? `${title} | ${siteName}` : defaultTitle;
   const fullDescription = description || defaultDescription;
   const fullKeywords = keywords || defaultKeywords;
-  const fullUrl = url || import.meta.env.VITE_WEBSITE_URL || '';
+  const fullUrl = url || pageUrl(pathname);
   const fullImage =
-    image || import.meta.env.VITE_OG_IMAGE_URL || `${fullUrl}/og-image.jpg`;
+    image || import.meta.env.VITE_OG_IMAGE_URL || `${SITE_URL}/og-image.jpg`;
   const twitterHandle = import.meta.env.VITE_TWITTER_HANDLE || '';
 
   return (
@@ -46,7 +52,7 @@ export default function SEO({
       <meta name="description" content={fullDescription} />
       <meta name="keywords" content={fullKeywords} />
       <meta name="author" content={siteName} />
-      <meta name="robots" content="index, follow" />
+      <meta name="robots" content={noindex ? 'noindex' : 'index, follow'} />
       <meta name="language" content={lang === 'fil' ? 'Filipino' : 'English'} />
       <meta name="revisit-after" content="7 days" />
 
@@ -78,7 +84,7 @@ export default function SEO({
       <meta name="theme-color" content="#0066eb" />
 
       {/* Canonical URL */}
-      <link rel="canonical" href={fullUrl} />
+      {!noindex && <link rel="canonical" href={fullUrl} />}
 
       {/* Favicon */}
       <link rel="icon" type="image/png" href="/icons/favicon.png" />

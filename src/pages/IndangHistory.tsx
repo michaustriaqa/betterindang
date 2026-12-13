@@ -9,6 +9,7 @@ import ExploreLayout, {
 } from '../components/explore/ExploreLayout';
 import { culture } from '../data/explore';
 import timelineRaw from '../../content/explore/timeline.yaml?raw';
+import { pageUrl } from '../lib/siteUrl';
 
 interface Timeline {
   events: { when: string; title: string; text: string }[];
@@ -20,7 +21,7 @@ const { festival, museum } = culture;
 
 export default function IndangHistory() {
   const location = useLocation();
-  const pageUrl = `${import.meta.env.VITE_WEBSITE_URL || 'https://betterindang.org'}${location.pathname}`;
+  const url = pageUrl(location.pathname);
 
   const structuredData = {
     '@context': 'https://schema.org',
@@ -28,7 +29,7 @@ export default function IndangHistory() {
     name: 'History of Indang, Cavite',
     description:
       'The history of Indang, Cavite — from pre-colonial settlements and the Battle of Indang in 1897 to modern day.',
-    url: pageUrl,
+    url,
     about: {
       '@type': 'Place',
       name: 'Indang, Cavite',
@@ -43,7 +44,7 @@ export default function IndangHistory() {
         title="History of Indang — Walang Tinag"
         description="The history of Indang, Cavite — from pre-colonial Tagalog settlements and the Battle of Indang in 1897 to its founding as Don Severino Agricultural College and modern-day municipality."
         keywords="Indang history, Cavite history, Bonifacio shrine, Battle of Indang, Walang Tinag, Don Severino Agricultural College, CvSU"
-        url={pageUrl}
+        url={url}
         structuredData={structuredData}
       />
       <ExploreLayout active="History" crumb="History">

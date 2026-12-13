@@ -9,6 +9,7 @@ import ExploreLayout, {
 import { culture } from '../../data/explore';
 import { telHref } from '../../lib/explore';
 import directoryRaw from '../../../content/explore/directory.yaml?raw';
+import { pageUrl } from '../../lib/siteUrl';
 
 interface DirectoryContent {
   health: { name: string; note: string; phone: string }[];
@@ -48,7 +49,7 @@ export default function Directory() {
         title="Directory"
         description="Health facilities, schools and utilities in Indang, Cavite, and the town festival."
         keywords="Indang directory, Indang health center, Indang schools, Indang Water District"
-        url={`${import.meta.env.VITE_WEBSITE_URL || 'https://betterindang.org'}/explore/directory`}
+        url={pageUrl('/explore/directory')}
       />
       <ExploreLayout active="Directory" crumb="Directory">
         <Block top={32}>

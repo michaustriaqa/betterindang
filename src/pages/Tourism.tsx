@@ -20,6 +20,7 @@ import {
   statusLine,
   telHref,
 } from '../lib/explore';
+import { SITE_URL } from '../lib/siteUrl';
 
 const PAGE_SIZE = 12;
 
@@ -67,10 +68,10 @@ const LANDMARKS = [
 ];
 
 function TourismSEO({ category }: { category?: ExploreCategory }) {
-  const siteBase = (import.meta.env.VITE_WEBSITE_URL ?? '').replace(/\/$/, '');
+  const siteBase = SITE_URL;
   const url = `${siteBase}/tourism${category ? `/${category.id}` : ''}`;
   const crumbs = [
-    { name: 'Home', item: siteBase || '/' },
+    { name: 'Home', item: siteBase },
     { name: 'Tourism', item: `${siteBase}/tourism` },
     ...(category ? [{ name: category.label, item: url }] : []),
   ];

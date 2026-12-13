@@ -15,6 +15,7 @@ import {
 import profileRaw from '../../../content/explore/profile.yaml?raw';
 import municipalityRaw from '../../../content/government/reports-and-statistics/municipality-profile.yaml?raw';
 import barangaysRaw from '../../../content/government/reports-and-statistics/barangay-list.yaml?raw';
+import { pageUrl } from '../../lib/siteUrl';
 
 interface StatRef {
   stat: string;
@@ -79,7 +80,7 @@ export default function Profile() {
         title="Municipal profile of Indang"
         description="Population, land area, competitiveness ranks and all 36 barangays of Indang, Cavite, with the source of each figure."
         keywords="Indang population, Indang barangays, CMCI, Cavite municipality profile"
-        url={`${import.meta.env.VITE_WEBSITE_URL || 'https://betterindang.org'}/explore/profile`}
+        url={pageUrl('/explore/profile')}
       />
       <ExploreLayout active="Profile" crumb="Municipal profile">
         <Block top={32}>

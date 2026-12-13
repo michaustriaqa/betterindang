@@ -2,8 +2,8 @@ name: Refresh visitor count
 
 # Rebuilds the site once a day so the footer visit counter (a build-time
 # snapshot of Google Analytics) stays current. Requires a repository secret
-# AMPLIFY_BUILD_HOOK containing an AWS Amplify incoming-webhook URL; without
-# it this workflow does nothing.
+# CLOUDFLARE_DEPLOY_HOOK containing a Cloudflare Workers Builds deploy hook URL;
+# without it this workflow does nothing.
 
 on:
   schedule:
@@ -16,13 +16,13 @@ jobs:
   trigger-build:
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger Amplify build
+      - name: Trigger Cloudflare build
         env:
-          HOOK: ${{ secrets.AMPLIFY_BUILD_HOOK }}
+          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
         run: |
           if [ -z "$HOOK" ]; then
-            echo "AMPLIFY_BUILD_HOOK is not set; skipping."
+            echo "CLOUDFLARE_DEPLOY_HOOK is not set; skipping."
             exit 0
           fi
           curl --fail --silent --show-error -X POST -d '' "$HOOK" > /dev/null
-          echo "Amplify build triggered."
+          echo "Cloudflare build triggered."

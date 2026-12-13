@@ -8,6 +8,7 @@ import ExploreLayout, {
 } from '../../components/explore/ExploreLayout';
 import FestivalBanner from '../../components/explore/FestivalBanner';
 import { categories, places } from '../../data/explore';
+import { pageUrl } from '../../lib/siteUrl';
 
 const CARDS = [
   {
@@ -55,7 +56,7 @@ export default function ExploreHub() {
         title="Explore Indang"
         description="Places to visit in Indang, Cavite, the history of the town, municipal data and a local directory."
         keywords="Indang tourism, explore Indang, Cavite, heritage, resorts"
-        url={`${import.meta.env.VITE_WEBSITE_URL || 'https://betterindang.org'}/explore`}
+        url={pageUrl('/explore')}
       />
       <ExploreLayout active="Overview" crumb="Explore Indang">
         <Block top={32}>

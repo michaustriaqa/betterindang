@@ -56,6 +56,7 @@ const NotFound = () => {
       <SEO
         title={isFil ? 'Hindi Nahanap ang Pahina' : 'Page Not Found'}
         description="The page you are looking for does not exist."
+        noindex
       />
       <main className="flex-grow">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-16 pb-10 text-center">

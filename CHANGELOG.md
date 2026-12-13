@@ -11,6 +11,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 The displayed version in the footer (`src/components/layout/Footer.tsx`) must be kept in sync with the latest entry here.
 
+## [0.19.4] - 2026-12-13
+
+### Added
+
+- `wrangler.jsonc` and the `wrangler` dev dependency, to host the site on Cloudflare Workers static assets instead of AWS Amplify. Unknown paths fall back to `index.html`, so deep links keep working.
+- Cloudflare setup and domain steps in `docs/DEPLOYMENT-GUIDE.md`.
+
+### Changed
+
+- The daily visitor count refresh now calls a Cloudflare deploy hook. It needs the `CLOUDFLARE_DEPLOY_HOOK` repository secret, which replaces `AMPLIFY_BUILD_HOOK`.
+- CI builds on Node 22, which `wrangler` requires.
+
+### Fixed
+
+- Canonical and social sharing addresses: every page now gives its own address instead of the home page's. A trailing slash or an invalid `VITE_WEBSITE_URL` no longer produces broken addresses.
+- Addresses that do not exist (unknown pages, documents and categories) are marked `noindex`, so search engines leave them out. Cloudflare answers them with status 200, not 404.
+
+### Removed
+
+- `terraform/` (an S3 website setup) and its section in `docs/DEPLOYMENT-GUIDE.md`, as part of moving off AWS.
+
 ## [0.19.3] - 2026-12-13
 
 ### Security
