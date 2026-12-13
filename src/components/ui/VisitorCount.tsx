@@ -40,7 +40,7 @@ export default function VisitorCount() {
       title={
         isFil
           ? 'Mga pagbisita mula sa Google Analytics. Maaaring mas mababa sa totoo.'
-          : 'Visits from Google Analytics. May undercount visitors who block trackers.'
+          : 'Visits from Google Analytics. May undercount visitors who refuse or block it.'
       }
     >
       <Eye className="h-3.5 w-3.5" aria-hidden />

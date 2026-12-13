@@ -118,8 +118,11 @@ export default function About() {
         <>
           <p>
             {isFil
-              ? 'Gumagamit ang site na ito ng Google Analytics para bilangin ang mga bumibisita: aling mga pahina ang binubuksan, uri ng device at tinatayang lokasyon. Ang bilang na makikita sa ibaba ng bawat pahina ay galing dito.'
-              : 'This site uses Google Analytics to count visits: which pages are opened, device type and approximate location. The visit count in the footer comes from it.'}
+              ? 'Kung papayag ka, gumagamit ang site na ito ng Google Analytics para bilangin ang mga bumibisita: aling mga pahina ang binubuksan, uri ng device at tinatayang lokasyon. Ang bilang na makikita sa ibaba ng bawat pahina ay galing dito.'
+              : 'If you allow it, this site uses Google Analytics to count visits: which pages are opened, device type and approximate location. The visit count in the footer comes from it.'}{' '}
+            <Link to="/cookies">
+              {isFil ? 'Patakaran sa Cookies' : 'Cookie Policy'}
+            </Link>
           </p>
           <p>
             {isFil

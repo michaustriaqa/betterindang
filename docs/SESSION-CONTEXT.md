@@ -4,13 +4,13 @@ State of the work as of 2026-11-29, for picking it up in a new session. Update o
 
 ## Where things stand
 
-| Version          | Content                                                   | State                                                                |
-| ---------------- | --------------------------------------------------------- | -------------------------------------------------------------------- |
-| 0.7.5            | MDRRMO number hotfix for the live site (`main`)           | Patch ready, not known to be applied or released                     |
-| 0.17.0 to 0.19.0 | Updates taken offline, drafting tool, Explore redesign    | Committed on `develop`                                               |
-| 0.19.1           | Same MDRRMO fix for `develop` (Services handoff, Phase 1) | Committed on `develop`                                               |
-| 0.19.2           | This document                                             | Committed on `develop`                                               |
-| 0.20.0           | Services redesign (Phase 2)                               | Plan approved, no code written; the owner wants 0.7.5 released first |
+| Version          | Content                                                   | State                                                              |
+| ---------------- | --------------------------------------------------------- | ------------------------------------------------------------------ |
+| 0.7.5            | MDRRMO number hotfix for the live site (`main`)           | Patch ready, not known to be applied or released                   |
+| 0.17.0 to 0.19.0 | Updates taken offline, drafting tool, Explore redesign    | Committed on `develop`                                             |
+| 0.19.1           | Same MDRRMO fix for `develop` (Services handoff, Phase 1) | Committed on `develop`                                             |
+| 0.19.2           | This document                                             | Committed on `develop`                                             |
+| 0.21.0           | Services redesign (Phase 2)                               | Plan approved, no code written (was 0.20.0, now the cookie banner) |
 
 These commits were local only when this was written. Check `git status` for the push state.
 
@@ -31,7 +31,7 @@ These commits were local only when this was written. Check `git status` for the 
 - Verified: the patch applies, and lint and build pass using the packages installed for `develop`. Not verified: a build with `main`'s own packages, `main` against the remote, the hotline bar at 360px, and test calls to the numbers.
 - When `develop` merges to `main`, expect conflicts in version files, the changelog and `Navbar.tsx`. Keep `develop`'s side and the 0.7.5 changelog entry.
 
-## Next: Services redesign (Phase 2, 0.20.0)
+## Next: Services redesign (Phase 2, 0.21.0)
 
 Source: `docs/handoff-services/HANDOFF.md`. Read it in full first. The owner approved this plan with all four default decisions.
 

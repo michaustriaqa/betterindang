@@ -11,6 +11,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 The displayed version in the footer (`src/components/layout/Footer.tsx`) must be kept in sync with the latest entry here.
 
+## [0.20.0] - 2026-12-13
+
+### Added
+
+- Cookie banner with **Allow all**, **Reject** and **Allow selected**, in English and Filipino. The choice is kept for a year and can be changed from "Cookie settings" in the footer.
+- Cookie Policy page (`/cookies`), linked from the banner, footer and sitemap.
+
+### Changed
+
+- Google Analytics loads only if the visitor allows it. Refusing or withdrawing permission stops it and deletes its cookies. Visit counts will be lower than before.
+- The map in `WeatherMapSection` (not used on any page now) loads only when the visitor presses "Show map", because OpenStreetMap sets a cookie.
+- The About page explains that visitor statistics are optional.
+
+### Removed
+
+- Unused connections to Google Fonts. The fonts are served from this site.
+
 ## [0.19.4] - 2026-12-13
 
 ### Added

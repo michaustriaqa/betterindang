@@ -9,6 +9,7 @@ import {
   Heart,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { openCookieSettings } from '../../hooks/useConsent';
 import { useTranslation } from '../../hooks/useTranslation';
 import VisitorCount from '../ui/VisitorCount';
 
@@ -20,6 +21,7 @@ const QUICK_LINKS = [
     labelKey: 'footer.accessibility',
     href: '/accessibility',
   },
+  { label: 'Cookie Policy', labelKey: 'footer.cookies', href: '/cookies' },
   {
     label: 'Community Discord',
     labelKey: 'footer.discord',
@@ -278,6 +280,13 @@ const Footer: React.FC = () => {
               <span className="text-gray-400">
                 {t('footer.notOfficial', 'Not an official government website.')}
               </span>
+              <button
+                type="button"
+                onClick={openCookieSettings}
+                className="text-gray-400 underline underline-offset-4 hover:text-white transition-colors"
+              >
+                {t('footer.cookieSettings', 'Cookie settings')}
+              </button>
             </div>
             <div className="flex items-center gap-1.5 shrink-0 text-gray-400">
               <Heart className="h-3.5 w-3.5" />
@@ -288,7 +297,7 @@ const Footer: React.FC = () => {
             <VisitorCount />
             <div className="flex items-center gap-1.5 shrink-0 text-gray-400">
               <Box className="h-3.5 w-3.5" />
-              <span className="font-mono">v0.19.4</span>
+              <span className="font-mono">v0.20.0</span>
             </div>
           </div>
         </div>

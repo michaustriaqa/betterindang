@@ -147,6 +147,10 @@ export default function Sitemap() {
           label: isFil ? 'Accessibility' : 'Accessibility',
           href: '/accessibility',
         },
+        {
+          label: isFil ? 'Patakaran sa Cookies' : 'Cookie Policy',
+          href: '/cookies',
+        },
       ],
     },
   ];

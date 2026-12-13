@@ -38,6 +38,7 @@ urls.push(url('/about', '0.4', 'monthly'));
 urls.push(url('/accessibility', '0.4', 'monthly'));
 urls.push(url('/tourism/history', '0.6', 'monthly'));
 urls.push(url('/sitemap', '0.5', 'monthly'));
+urls.push(url('/cookies', '0.3', 'yearly'));
 
 // Services
 const servicesData = readYaml(join(ROOT, 'src/data/services.yaml'));

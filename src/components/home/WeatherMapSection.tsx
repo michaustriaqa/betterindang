@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
+import ConsentMap from '../consent/ConsentMap';
 
 interface WeatherData {
   temp: number;
@@ -165,13 +166,7 @@ export default function WeatherMapSection() {
 
           {/* Map */}
           <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-sm min-h-[300px]">
-            <iframe
-              title="Map of Indang, Cavite"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=120.833%2C14.15%2C120.933%2C14.25&layer=mapnik&marker=14.2%2C120.883"
-              className="w-full h-full min-h-[300px]"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+            <ConsentMap />
           </div>
         </div>
       </div>

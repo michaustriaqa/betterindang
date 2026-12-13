@@ -12,6 +12,7 @@ import Footer from './components/layout/Footer';
 import BottomTabBar from './components/layout/BottomTabBar';
 import { LangSync, SkipLink } from './components/layout/A11y';
 import ScrollToTop from './components/ui/ScrollToTop';
+import CookieConsent from './components/consent/CookieConsent';
 
 const Home = lazy(() => import('./pages/Home'));
 const Services = lazy(() => import('./pages/Services'));
@@ -30,6 +31,7 @@ const ExecutiveDirectory = lazy(() => import('./pages/ExecutiveDirectory'));
 const SangguniangBayan = lazy(() => import('./pages/SangguniangBayan'));
 const Sitemap = lazy(() => import('./pages/Sitemap'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const Cookies = lazy(() => import('./pages/Cookies'));
 const Contact = lazy(() => import('./pages/Contact'));
 const About = lazy(() => import('./pages/About'));
 const Accessibility = lazy(() => import('./pages/Accessibility'));
@@ -42,6 +44,8 @@ function App() {
           <div className="min-h-screen flex flex-col bg-ground pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
             <LangSync />
             <SkipLink />
+            {/* Early in the page so keyboard users reach it first. */}
+            <CookieConsent className="bottom-[calc(4rem+env(safe-area-inset-bottom))] lg:bottom-0" />
             <Navbar />
             <ScrollToTop />
             <div
@@ -101,6 +105,7 @@ function App() {
                   {/* One route, so the search text survives a chip change. */}
                   <Route path="/tourism/:category?" element={<Tourism />} />
                   <Route path="/sitemap" element={<Sitemap />} />
+                  <Route path="/cookies" element={<Cookies />} />
                   {/* Offline for now: pages/Announcements and
                       pages/EventsCalendar are kept but not routed. */}
                   <Route path="/contact" element={<Contact />} />

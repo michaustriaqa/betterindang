@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
+import { useConsent } from '../../hooks/useConsent';
 
 export default function ScrollToTop() {
   const { pathname, hash, key, state } = useLocation();
   const navigationType = useNavigationType();
   const [visible, setVisible] = useState(false);
+  const { settingsOpen } = useConsent();
 
   // Only for in-place URL updates (filter chips), so that coming back to such
   // an address later still starts at the top.
@@ -51,7 +53,7 @@ export default function ScrollToTop() {
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label="Scroll to top"
       className={`fixed bottom-24 right-4 lg:bottom-6 lg:right-6 z-50 w-11 h-11 rounded-full bg-primary-700 text-white shadow-lg flex items-center justify-center hover:bg-primary-800 transition-all duration-300 ${
-        visible
+        visible && !settingsOpen
           ? 'opacity-100 translate-y-0'
           : 'opacity-0 translate-y-4 pointer-events-none'
       }`}

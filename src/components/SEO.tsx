@@ -107,14 +107,6 @@ export default function SEO({
         href="/favicon-16x16.png"
       />
 
-      {/* Preconnect to external domains */}
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link
-        rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossOrigin="anonymous"
-      />
-
       {/* Structured data */}
       {structuredData && (
         <script type="application/ld+json">
