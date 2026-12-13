@@ -11,6 +11,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 The displayed version in the footer (`src/components/layout/Footer.tsx`) must be kept in sync with the latest entry here.
 
+## [0.7.6] - 2026-12-13
+
+### Added
+
+- `wrangler.jsonc` and the `wrangler` dev dependency, to host the site on Cloudflare Workers static assets instead of AWS Amplify. Unknown paths serve `index.html` with status 200, so inner pages opened directly no longer return 404.
+
+### Changed
+
+- CI builds on Node 22, which `wrangler` requires.
+
+## [0.7.5] - 2026-11-29
+
+### Fixed
+
+- MDRRMO emergency numbers: 0952-652-9265, 0969-518-7504 and (046) 433-9220, from the MDRRMO post of 5 November 2026. 0961-992-1998 is removed because that post does not list it. The second mobile is a new entry in the top bar; the office directory lists all three.
+- Municipal Hall telephone area code in the municipality profile: (046), not (213).
+
+### Removed
+
+- The placeholder-looking 0928-123-4567 from the PhilHealth YAKAP page and guide.
+
 ## [0.7.4] - 2026-06-17
 
 ### Changed
