@@ -25,6 +25,7 @@ import SEO from '../components/SEO';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import establishmentsData from '../../content/tourism/establishments.json';
 import { useTranslation } from '../hooks/useTranslation';
+import { SITE_URL } from '../lib/siteUrl';
 
 interface Establishment {
   name: string;
@@ -105,7 +106,7 @@ function TourismIndex() {
   const categories: Category[] = establishmentsData.categories;
   const establishments: Establishment[] = establishmentsData.establishments;
 
-  const siteBase = (import.meta.env.VITE_WEBSITE_URL ?? '').replace(/\/$/, '');
+  const siteBase = SITE_URL;
   const pageUrl = `${siteBase}${location.pathname}`;
 
   const CATEGORY_DESCS: Record<string, string> = isFil
@@ -176,7 +177,7 @@ function TourismIndex() {
           '@type': 'ListItem',
           position: 1,
           name: isFil ? 'Tahanan' : 'Home',
-          item: siteBase || '/',
+          item: siteBase,
         },
         {
           '@type': 'ListItem',
@@ -643,7 +644,7 @@ function TourismCategory() {
   const categories: Category[] = establishmentsData.categories;
   const establishments: Establishment[] = establishmentsData.establishments;
 
-  const siteBase = (import.meta.env.VITE_WEBSITE_URL ?? '').replace(/\/$/, '');
+  const siteBase = SITE_URL;
   const pageUrl = `${siteBase}${location.pathname}`;
 
   const cat = categories.find(c => c.id === category);
@@ -758,7 +759,7 @@ function TourismCategory() {
           '@type': 'ListItem',
           position: 1,
           name: isFil ? 'Tahanan' : 'Home',
-          item: siteBase || '/',
+          item: siteBase,
         },
         {
           '@type': 'ListItem',

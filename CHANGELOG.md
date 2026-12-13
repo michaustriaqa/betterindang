@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 The displayed version in the footer (`src/components/layout/Footer.tsx`) must be kept in sync with the latest entry here.
 
+## [0.7.7] - 2026-12-13
+
+### Fixed
+
+- Canonical and social sharing addresses: every page now gives its own address instead of the home page's. A trailing slash or an invalid `VITE_WEBSITE_URL` no longer produces broken addresses.
+
 ## [0.7.6] - 2026-12-13
 
 ### Added

@@ -4,6 +4,7 @@ import { ChevronRight, Landmark, Calendar, ArrowLeft } from 'lucide-react';
 import SEO from '../components/SEO';
 import { useTranslation } from '../hooks/useTranslation';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { pageUrl } from '../lib/siteUrl';
 
 const EVENT_KEYS = [
   'precolonial',
@@ -78,7 +79,7 @@ function TimelineEvent({
 export default function IndangHistory() {
   const { t } = useTranslation('common');
   const location = useLocation();
-  const pageUrl = `${import.meta.env.VITE_WEBSITE_URL || 'https://betterindang.org'}${location.pathname}`;
+  const url = pageUrl(location.pathname);
   const timelineRef = useScrollReveal<HTMLDivElement>();
 
   const structuredData = {
@@ -87,7 +88,7 @@ export default function IndangHistory() {
     name: 'History of Indang, Cavite',
     description:
       'The history of Indang, Cavite — from pre-colonial settlements and the Battle of Indang in 1897 to modern day.',
-    url: pageUrl,
+    url,
     about: {
       '@type': 'Place',
       name: 'Indang, Cavite',
@@ -102,7 +103,7 @@ export default function IndangHistory() {
         title="History of Indang — Walang Tinag"
         description="The history of Indang, Cavite — from pre-colonial Tagalog settlements and the Battle of Indang in 1897 to its founding as Don Severino Agricultural College and modern-day municipality."
         keywords="Indang history, Cavite history, Bonifacio shrine, Battle of Indang, Walang Tinag, Don Severino Agricultural College, CvSU"
-        url={pageUrl}
+        url={url}
         structuredData={structuredData}
       />
       <main className="flex-grow bg-white">
