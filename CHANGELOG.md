@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 The displayed version in the footer (`src/components/layout/Footer.tsx`) must be kept in sync with the latest entry here.
 
+## [0.8.1] - 2026-12-13
+
+### Security
+
+- Updated locked package versions to clear every critical and high `npm audit` finding. `package.json` ranges are unchanged. Four lower ones remain, because their fixes need breaking changes to the translation and typography packages.
+
 ## [0.8.0] - 2026-12-13
 
 ### Added
