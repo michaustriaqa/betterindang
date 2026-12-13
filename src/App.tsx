@@ -5,6 +5,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import ScrollToTop from './components/ui/ScrollToTop';
+import CookieConsent from './components/consent/CookieConsent';
 
 const Home = lazy(() => import('./pages/Home'));
 const Services = lazy(() => import('./pages/Services'));
@@ -20,6 +21,7 @@ const ExecutiveDirectory = lazy(() => import('./pages/ExecutiveDirectory'));
 const SangguniangBayan = lazy(() => import('./pages/SangguniangBayan'));
 const Sitemap = lazy(() => import('./pages/Sitemap'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const Cookies = lazy(() => import('./pages/Cookies'));
 
 function App() {
   return (
@@ -27,6 +29,8 @@ function App() {
       <Router>
         <NuqsAdapter>
           <div className="min-h-screen flex flex-col">
+            {/* Early in the page so keyboard users reach it first. */}
+            <CookieConsent className="bottom-0" />
             <Navbar />
             <ScrollToTop />
             <Suspense fallback={<div className="flex-grow" />}>
@@ -67,6 +71,7 @@ function App() {
                 <Route path="/tourism/:category" element={<Tourism />} />
                 <Route path="/tourism" element={<Tourism />} />
                 <Route path="/sitemap" element={<Sitemap />} />
+                <Route path="/cookies" element={<Cookies />} />
                 <Route path="/:lang/:documentSlug" element={<Document />} />
                 <Route path="/:documentSlug" element={<Document />} />
                 <Route path="*" element={<NotFound />} />

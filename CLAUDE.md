@@ -37,6 +37,7 @@ This is a React 19 + TypeScript + Vite app for Philippine Local Government Units
 - `/transparency` — Transparency page
 - `/tourism` / `/tourism/:category` — Tourism page
 - `/sitemap` — Sitemap page
+- `/cookies` — Cookie Policy
 - `/:documentSlug` / `/:lang/:documentSlug` — Generic document viewer (markdown content)
 - `*` — NotFound (404) page
 
@@ -90,6 +91,10 @@ Example: `{MAYOR}` in the markdown is replaced with the `MAYOR` value from `exec
 ### Environment Variables
 
 The app uses `VITE_GOVERNMENT_NAME` (referenced in `Services.tsx`) for branding. Additional env vars are configured via the setup script.
+
+### Cookie consent
+
+Google Analytics and the OpenStreetMap map load only if the visitor allows them. The choice is kept in `localStorage` (`bi_consent`) for a year; see `src/lib/consent.ts`, `src/hooks/useConsent.ts` and `src/components/consent/`. Anything new that tracks visitors or loads third-party content must wait for consent in the same way: add it to `Consent`, raise `VERSION` so visitors are asked again, and list it in `src/pages/Cookies.tsx`. Never put a tracking script in `index.html`.
 
 ### UI Components
 

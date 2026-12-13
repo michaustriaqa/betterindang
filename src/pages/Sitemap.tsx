@@ -163,6 +163,10 @@ export default function Sitemap() {
           href: '/accessibility',
         },
         {
+          label: isFil ? 'Patakaran sa Cookies' : 'Cookie Policy',
+          href: '/cookies',
+        },
+        {
           label: 'Freedom of Information',
           href: 'https://www.foi.gov.ph',
         },
