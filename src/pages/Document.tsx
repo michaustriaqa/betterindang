@@ -167,6 +167,10 @@ export default function Document({
   if (error) {
     return (
       <Section className="p-3 mb-12">
+        <SEO
+          title={isFil ? 'Hindi Nahanap ang Dokumento' : 'Document Not Found'}
+          noindex
+        />
         <Breadcrumbs className="mb-8" items={breadcrumbs} />
         <Banner
           type="error"

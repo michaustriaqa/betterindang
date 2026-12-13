@@ -705,6 +705,10 @@ function TourismCategory() {
   if (!cat) {
     return (
       <main className="flex-grow flex items-center justify-center py-20">
+        <SEO
+          title={isFil ? 'Hindi nahanap ang kategorya' : 'Category not found'}
+          noindex
+        />
         <div className="text-center">
           <p className="text-gray-500 mb-4">
             {isFil ? 'Hindi nahanap ang kategorya.' : 'Category not found.'}

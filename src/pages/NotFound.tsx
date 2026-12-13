@@ -47,6 +47,7 @@ const NotFound = () => {
       <SEO
         title="Page Not Found"
         description="The page you are looking for does not exist."
+        noindex
       />
       <main className="flex-1 bg-gray-50">
         {/* Hero band */}

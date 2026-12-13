@@ -79,6 +79,10 @@ const Government: React.FC = () => {
   if (!categoryData) {
     return (
       <Section className="p-3 mb-12">
+        <SEO
+          title={isFil ? 'Hindi nahanap ang kategorya' : 'Category not found'}
+          noindex
+        />
         <Breadcrumbs className="mb-8" />
         <Banner
           type="error"

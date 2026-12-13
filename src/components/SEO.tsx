@@ -11,6 +11,8 @@ interface SEOProps {
   type?: string;
   siteName?: string;
   lang?: string;
+  /** For "not found" states: keeps the address out of search results. */
+  noindex?: boolean;
   structuredData?: object | object[];
 }
 
@@ -23,6 +25,7 @@ export default function SEO({
   type = 'website',
   siteName = import.meta.env.VITE_GOVERNMENT_NAME || 'Local Government Website',
   lang,
+  noindex = false,
   structuredData,
 }: SEOProps) {
   const { pathname } = useLocation();
@@ -49,7 +52,7 @@ export default function SEO({
       <meta name="description" content={fullDescription} />
       <meta name="keywords" content={fullKeywords} />
       <meta name="author" content={siteName} />
-      <meta name="robots" content="index, follow" />
+      <meta name="robots" content={noindex ? 'noindex' : 'index, follow'} />
       <meta name="language" content={lang === 'fil' ? 'Filipino' : 'English'} />
       <meta name="revisit-after" content="7 days" />
 
@@ -81,7 +84,7 @@ export default function SEO({
       <meta name="theme-color" content="#0066eb" />
 
       {/* Canonical URL */}
-      <link rel="canonical" href={fullUrl} />
+      {!noindex && <link rel="canonical" href={fullUrl} />}
 
       {/* Favicon */}
       <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
